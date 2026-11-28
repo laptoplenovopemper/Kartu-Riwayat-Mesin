@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard History &amp; Pertanyaan Berkala PIC Mesin PMP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-badge">PMP</div>
+        <div>
+          <h1>Dashboard History &amp; Pertanyaan Berkala PIC</h1>
+          <p class="subtitle">Monitoring pekerjaan mesin, rekap personil, dan pengisian berkala kolom analisa/tindakan</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="metaSyncTime" class="meta-pill">Memuat data...</span>
+        <button id="btnOpenPopup" class="btn btn-primary" type="button">Buka Pop-up Giliran PIC</button>
+        <button id="btnRefreshData" class="btn btn-ghost" type="button">Muat Ulang</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" id="statsGrid">
+      <article class="stat-card">
+        <span class="stat-label">Total Pekerjaan</span>
+        <strong class="stat-value" id="statTotalJobs">0</strong>
+        <span class="stat-hint">Seluruh riwayat terdata</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Menunggu Jawaban PIC</span>
+        <strong class="stat-value warn" id="statPendingPic">0</strong>
+        <span class="stat-hint">Ada kolom isian kosong</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Sudah Lengkap</span>
+        <strong class="stat-value ok" id="statCompletedPic">0</strong>
+        <span class="stat-hint">5 kolom PIC terisi</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Batch Aktif Giliran Ini</span>
+        <strong class="stat-value accent" id="statActiveBatch">0</strong>
+        <span class="stat-hint">Dikirim bertahap / periodik</span>
+      </article>
+    </section>
+
+    <section class="periodic-banner">
+      <div>
+        <h2>Antrian Pertanyaan Periodik (Bukan Sekaligus)</h2>
+        <p id="periodicInfo">Sistem menampilkan pekerjaan yang jatuh tempo secara bertahap agar PIC tidak dibanjiri pertanyaan sekaligus.</p>
+      </div>
+      <div class="periodic-controls">
+        <label class="filter-inline">
+          <span>Filter PIC:</span>
+          <select id="picFilterSelect">
+            <option value="">Semua Personil</option>
+          </select>
+        </label>
+        <button id="btnNextQueueItem" class="btn btn-secondary" type="button">Pertanyaan Berikutnya</button>
+      </div>
+    </section>
+
+    <nav class="tabs-bar" role="tablist">
+      <button class="tab-btn active" data-tab="tab-queue" role="tab">Antrian Pertanyaan PIC</button>
+      <button class="tab-btn" data-tab="tab-history" role="tab">History Pekerjaan</button>
+      <button class="tab-btn" data-tab="tab-personnel" role="tab">Rekap Personil</button>
+      <button class="tab-btn" data-tab="tab-machines" role="tab">Rekap Mesin</button>
+    </nav>
+
+    <main class="content-area">
+      <!-- TAB 1: ANTRIAN PERTANYAAN PIC -->
+      <section id="tab-queue" class="tab-panel active">
+        <div class="panel-toolbar">
+          <input id="queueSearch" class="search-input" type="search" placeholder="Cari mesin, detail pekerjaan, atau nama PIC..." />
+          <select id="queueStatusFilter" class="select-input">
+            <option value="">Semua Status Antrian</option>
+            <option value="Batch Aktif">Batch Aktif Giliran Ini</option>
+            <option value="Antri Batch Berikutnya">Antri Batch Berikutnya</option>
+            <option value="Menunggu Jeda Periodik">Menunggu Jeda Periodik</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Mesin</th>
+                <th>Sub Mesin</th>
+                <th>Detail Pekerjaan</th>
+                <th>PIC</th>
+                <th>Kolom Kosong</th>
+                <th>Status Giliran</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="queueTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: HISTORY PEKERJAAN -->
+      <section id="tab-history" class="tab-panel">
+        <div class="panel-toolbar">
+          <input id="historySearch" class="search-input" type="search" placeholder="Cari pekerjaan, mesin, sumber, atau personil..." />
+          <select id="historyMachineFilter" class="select-input">
+            <option value="">Semua Mesin</option>
+          </select>
+          <select id="historyPicStatusFilter" class="select-input">
+            <option value="">Semua Status PIC</option>
+            <option value="Menunggu Jawaban PIC">Menunggu Jawaban PIC</option>
+            <option value="Lengkap">Lengkap</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Mesin</th>
+                <th>Sub Mesin</th>
+                <th>Jenis</th>
+                <th>Detail Pekerjaan</th>
+                <th>Gejala / Temuan</th>
+                <th>Analisa</th>
+                <th>Penyebab / Root Cause</th>
+                <th>Tindakan</th>
+                <th>Saran</th>
+                <th>PIC</th>
+                <th>Status PIC</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: REKAP PERSONIL -->
+      <section id="tab-personnel" class="tab-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Personil</th>
+                <th>Jumlah Pekerjaan</th>
+                <th>Perawatan</th>
+                <th>Perbaikan</th>
+                <th>Mesin Ditangani</th>
+              </tr>
+            </thead>
+            <tbody id="personnelTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: REKAP MESIN -->
+      <section id="tab-machines" class="tab-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mesin</th>
+                <th>Jumlah Pekerjaan</th>
+                <th>Perawatan</th>
+                <th>Perbaikan</th>
+                <th>Sub Mesin</th>
+                <th>Belum Diisi PIC</th>
+              </tr>
+            </thead>
+            <tbody id="machinesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL AUTO POP-UP / FORM JAWABAN PIC -->
+  <div id="picModalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag" id="modalBadge">Pertanyaan Periodik PIC</span>
+          <h3 id="modalTitle">Lengkapi Laporan Pekerjaan</h3>
+        </div>
+        <button id="btnCloseModal" class="icon-btn" type="button" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="job-summary-box" id="modalJobSummary"></div>
+
+      <form id="picAnswerForm" class="modal-form">
+        <input type="hidden" id="formIdSumber" />
+        <input type="hidden" id="formSumberData" />
+
+        <div class="field-group">
+          <label for="inputGejala">Gejala / Temuan</label>
+          <textarea id="inputGejala" rows="2" placeholder="Tuliskan gejala atau temuan di lapangan..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="inputAnalisa">Analisa Kerusakan</label>
+          <textarea id="inputAnalisa" rows="2" placeholder="Tuliskan analisa kerusakan..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="inputPenyebab">Penyebab / Root Cause</label>
+          <textarea id="inputPenyebab" rows="2" placeholder="Tuliskan akar penyebab (root cause)..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="inputTindakan">Tindakan Perbaikan</label>
+          <textarea id="inputTindakan" rows="2" placeholder="Tuliskan tindakan perbaikan yang dilakukan..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="inputSaran">Saran Pemeriksaan</label>
+          <textarea id="inputSaran" rows="2" placeholder="Tuliskan saran pemeriksaan lanjutan / pencegahan..."></textarea>
+        </div>
+
+        <div id="modalFeedback" class="feedback-msg hidden"></div>
+
+        <div class="modal-footer">
+          <button id="btnSkipItem" class="btn btn-ghost" type="button">Tunda / Berikutnya</button>
+          <button id="btnSaveAnswer" class="btn btn-primary" type="submit">Simpan Jawaban ke Spreadsheet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toastBox" class="toast hidden"></div>
+
+  <script>
+    window.DASHBOARD_CONFIG = {
+      dataUrl: "./data/dashboard_data.json",
+      gasWebAppUrl: "GANTI_DENGAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT",
+      autoPopupOnLoad: true,
+      autoPopupDelayMs: 1200
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
