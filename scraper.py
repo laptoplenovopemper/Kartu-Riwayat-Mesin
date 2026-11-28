@@ -17,6 +17,7 @@ import re
 import sys
 import json
 import time
+import shutil
 import hashlib
 from collections import defaultdict
 from datetime import datetime, date, timedelta
@@ -31,7 +32,8 @@ from openpyxl.utils import get_column_letter
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.edge.options import Options
+from selenium.webdriver.chrome.options import Options as ChromeOptions
+from selenium.webdriver.edge.options import Options as EdgeOptions
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
@@ -340,19 +342,54 @@ def scrape_job_pmp(date_from, date_to):
     if not USERNAME or not PASSWORD:
         raise ValueError(f"SCRAPER_USERNAME atau SCRAPER_PASSWORD belum diisi. Periksa: {ENV_PATH}")
 
-    opts = Options()
-    opts.page_load_strategy = "eager"
-    if HEADLESS:
-        opts.add_argument("--headless=new")
-    for arg in [
-        "--disable-gpu", "--window-size=1920,1080", "--lang=id-ID",
-        "--disable-extensions", "--disable-notifications",
-        "--disable-background-networking", "--disable-popup-blocking",
-        "--no-first-run", "--no-default-browser-check"
-    ]:
-        opts.add_argument(arg)
+    common_args = [
+        "--headless=new" if HEADLESS else "",
+        "--disable-gpu",
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+        "--window-size=1920,1080",
+        "--lang=id-ID",
+        "--disable-extensions",
+        "--disable-notifications",
+        "--disable-background-networking",
+        "--disable-popup-blocking",
+        "--no-first-run",
+        "--no-default-browser-check",
+    ]
+    common_args = [a for a in common_args if a]
 
-    driver = webdriver.Edge(options=opts)
+    chrome_bin = (
+        os.getenv("CHROME_PATH")
+        or shutil.which("google-chrome")
+        or shutil.which("chromium")
+        or shutil.which("chromium-browser")
+    )
+
+    driver = None
+    last_err = None
+    if chrome_bin:
+        try:
+            c_opts = ChromeOptions()
+            c_opts.page_load_strategy = "eager"
+            c_opts.binary_location = chrome_bin
+            for arg in common_args:
+                c_opts.add_argument(arg)
+            driver = webdriver.Chrome(options=c_opts)
+        except Exception as exc:
+            last_err = exc
+
+    if driver is None:
+        try:
+            e_opts = EdgeOptions()
+            e_opts.page_load_strategy = "eager"
+            for arg in common_args:
+                e_opts.add_argument(arg)
+            driver = webdriver.Edge(options=e_opts)
+        except Exception as exc:
+            raise RuntimeError(
+                f"Gagal inisialisasi browser WebDriver (Chrome={chrome_bin}, Edge error={exc}, last_err={last_err})"
+            ) from exc
+
     driver.set_page_load_timeout(PAGE_LOAD_TIMEOUT)
     driver.set_script_timeout(30)
     results, seen = [], set()
