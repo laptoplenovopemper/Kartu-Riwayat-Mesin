@@ -6,8 +6,7 @@
  * - Memunculkan modal pertanyaan satu per satu secara periodik (bukan sekaligus)
  */
 
-// Ganti URL di bawah ini dengan URL Web App Google Apps Script (code.gs) setelah di-deploy
-const APPS_SCRIPT_WEBAPP_URL = "";
+const APPS_SCRIPT_WEBAPP_URL = "__APPS_SCRIPT_WEBHOOK_URL__";
 
 const STORAGE_KEYS = {
   ACTIVE_PIC: "pmp_active_pic",
