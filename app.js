@@ -1,443 +1,501 @@
-const state = {
-  data: {
-    meta: {},
-    history: [],
-    queue: [],
-    personnel: [],
-    machines: []
-  },
-  activeBatchIndex: 0,
-  popupTimer: null
+/**
+ * Dashboard & Scheduler Auto Pop-up Periodik untuk Pertanyaan PIC
+ * - Membaca data hasil scrape dari ./data/history_data.json
+ * - Mengambil jawaban PIC terbaru dari Google Apps Script Web App (jika dikonfigurasi)
+ * - Memicu workflow GitHub Actions melalui tombol "Ambil Data" (via Apps Script) & me-refresh data
+ * - Memunculkan modal pertanyaan satu per satu secara periodik (bukan sekaligus)
+ */
+
+// Ganti URL di bawah ini dengan URL Web App Google Apps Script (code.gs) setelah di-deploy
+const APPS_SCRIPT_WEBAPP_URL = "";
+
+const STORAGE_KEYS = {
+  ACTIVE_PIC: "pmp_active_pic",
+  SNOOZE_MAP: "pmp_pic_snooze_map",
+  LOCAL_ANSWERS: "pmp_pic_local_answers",
 };
 
-const PIC_FIELDS = [
-  { id: "inputGejala", key: "Gejala / Temuan" },
-  { id: "inputAnalisa", key: "Analisa Kerusakan" },
-  { id: "inputPenyebab", key: "Penyebab / Root Cause" },
-  { id: "inputTindakan", key: "Tindakan Perbaikan" },
-  { id: "inputSaran", key: "Saran Pemeriksaan" }
-];
-
-function showToast(message) {
-  const toast = document.getElementById("toastBox");
-  toast.textContent = message;
-  toast.classList.remove("hidden");
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => toast.classList.add("hidden"), 3200);
-}
-
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-function statusBadge(statusText) {
-  const s = String(statusText || "");
-  if (s.includes("Lengkap")) return `<span class="badge badge-done">${escapeHtml(s)}</span>`;
-  if (s.includes("Batch Aktif")) return `<span class="badge badge-active">${escapeHtml(s)}</span>`;
-  if (s.includes("Menunggu Jeda")) return `<span class="badge badge-cooldown">${escapeHtml(s)}</span>`;
-  return `<span class="badge badge-pending">${escapeHtml(s || "Menunggu Jawaban PIC")}</span>`;
-}
-
-async function fetchDashboardData() {
-  const url = (window.DASHBOARD_CONFIG && window.DASHBOARD_CONFIG.dataUrl) || "./data/dashboard_data.json";
-  const cacheBusted = `${url}${url.includes("?") ? "&" : "?"}v=${Date.now()}`;
-  const res = await fetch(cacheBusted);
-  if (!res.ok) throw new Error(`Gagal memuat ${url} (HTTP ${res.status})`);
-  const json = await res.json();
-  state.data = {
-    meta: json.meta || {},
-    history: Array.isArray(json.history) ? json.history : [],
-    queue: Array.isArray(json.queue) ? json.queue : [],
-    personnel: Array.isArray(json.personnel) ? json.personnel : [],
-    machines: Array.isArray(json.machines) ? json.machines : []
-  };
-
-  if (window.DASHBOARD_CONFIG && window.DASHBOARD_CONFIG.gasWebAppUrl && !window.DASHBOARD_CONFIG.gasWebAppUrl.startsWith("GANTI_")) {
-    try {
-      const gasRes = await fetch(`${window.DASHBOARD_CONFIG.gasWebAppUrl}?action=answers&_=${Date.now()}`);
-      if (gasRes.ok) {
-        const gasJson = await gasRes.json();
-        if (gasJson && Array.isArray(gasJson.answers)) {
-          applyGasAnswersToHistory(gasJson.answers);
-        }
-      }
-    } catch (_) {
-      // Abaikan jika endpoint belum dapat diakses
-    }
-  }
-
-  renderAll();
-}
-
-function applyGasAnswersToHistory(answers) {
-  const map = new Map();
-  for (const ans of answers) {
-    const key = `${ans.sumber_data || ""}::${ans.id_sumber || ""}`;
-    map.set(key, ans);
-  }
-  for (const row of state.data.history) {
-    const key = `${row["Sumber Data"] || ""}::${row["ID Sumber"] || ""}`;
-    const ans = map.get(key);
-    if (!ans) continue;
-    for (const f of PIC_FIELDS) {
-      if (ans[f.key] && String(ans[f.key]).trim()) {
-        row[f.key] = String(ans[f.key]).trim();
-      }
-    }
-    const hasMissing = PIC_FIELDS.some((f) => !String(row[f.key] || "").trim());
-    row["Status Pengisian PIC"] = hasMissing ? "Menunggu Jawaban PIC" : "Lengkap";
-  }
-}
-
-function getActiveQueueItems() {
-  const selectedPic = document.getElementById("picFilterSelect").value;
-  return state.data.queue.filter((item) => {
-    const isActive = String(item["Status Pertanyaan"] || "").includes("Batch Aktif");
-    if (!isActive) return false;
-    if (!selectedPic) return true;
-    return String(item["PIC / Personil"] || "").toLowerCase().includes(selectedPic.toLowerCase());
-  });
-}
-
-function renderStats() {
-  const total = state.data.history.length;
-  const pending = state.data.history.filter((r) => String(r["Status Pengisian PIC"] || "") !== "Lengkap").length;
-  const completed = total - pending;
-  const activeBatch = state.data.queue.filter((q) => String(q["Status Pertanyaan"] || "").includes("Batch Aktif")).length;
-
-  document.getElementById("statTotalJobs").textContent = total;
-  document.getElementById("statPendingPic").textContent = pending;
-  document.getElementById("statCompletedPic").textContent = completed;
-  document.getElementById("statActiveBatch").textContent = activeBatch;
-
-  const batchSize = state.data.meta.batch_size || 3;
-  const cooldown = state.data.meta.cooldown_minutes || 120;
-  const syncedAt = state.data.meta.generated_at || "-";
-  document.getElementById("metaSyncTime").textContent = `Update: ${syncedAt}`;
-  document.getElementById("periodicInfo").textContent =
-    `Giliran aktif saat ini: ${activeBatch} pekerjaan (maks. ${batchSize} per batch, jeda ${cooldown} menit antar pengiriman berulang).`;
-}
-
-function populateFilters() {
-  const picSelect = document.getElementById("picFilterSelect");
-  const prevPic = picSelect.value;
-  const picSet = new Set();
-  for (const p of state.data.personnel) {
-    if (p.Personil) picSet.add(p.Personil);
-  }
-  picSelect.innerHTML = `<option value="">Semua Personil</option>` +
-    Array.from(picSet).sort().map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("");
-  if (prevPic) picSelect.value = prevPic;
-
-  const machineSelect = document.getElementById("historyMachineFilter");
-  const prevMachine = machineSelect.value;
-  const machineSet = new Set();
-  for (const r of state.data.history) {
-    if (r.Mesin) machineSet.add(r.Mesin);
-  }
-  machineSelect.innerHTML = `<option value="">Semua Mesin</option>` +
-    Array.from(machineSet).sort().map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
-  if (prevMachine) machineSelect.value = prevMachine;
-}
-
-function renderQueueTable() {
-  const q = document.getElementById("queueSearch").value.trim().toLowerCase();
-  const statusFilter = document.getElementById("queueStatusFilter").value;
-  const picFilter = document.getElementById("picFilterSelect").value.toLowerCase();
-
-  const rows = state.data.queue.filter((item) => {
-    const hay = `${item.Mesin || ""} ${item["Sub Mesin"] || ""} ${item["Detail Pekerjaan"] || ""} ${item["PIC / Personil"] || ""}`.toLowerCase();
-    if (q && !hay.includes(q)) return false;
-    if (statusFilter && !String(item["Status Pertanyaan"] || "").includes(statusFilter)) return false;
-    if (picFilter && !String(item["PIC / Personil"] || "").toLowerCase().includes(picFilter)) return false;
-    return true;
-  });
-
-  const tbody = document.getElementById("queueTableBody");
-  if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="8">Tidak ada data antrian pertanyaan yang cocok.</td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = rows.map((item) => `
-    <tr>
-      <td>${escapeHtml(item.Tanggal)}</td>
-      <td><strong>${escapeHtml(item.Mesin)}</strong></td>
-      <td>${escapeHtml(item["Sub Mesin"])}</td>
-      <td>${escapeHtml(item["Detail Pekerjaan"])}</td>
-      <td>${escapeHtml(item["PIC / Personil"])}</td>
-      <td>${escapeHtml(item["Kolom Kosong"])}</td>
-      <td>${statusBadge(item["Status Pertanyaan"])}</td>
-      <td>
-        <button class="btn btn-primary btn-sm" type="button" onclick="openModalById('${escapeHtml(item["Sumber Data"] || "")}', '${escapeHtml(item["ID Sumber"])}')">
-          Isi Pop-up
-        </button>
-      </td>
-    </tr>
-  `).join("");
-}
-
-function renderHistoryTable() {
-  const q = document.getElementById("historySearch").value.trim().toLowerCase();
-  const machineFilter = document.getElementById("historyMachineFilter").value;
-  const picStatusFilter = document.getElementById("historyPicStatusFilter").value;
-
-  const rows = state.data.history.filter((r) => {
-    const hay = `${r.Mesin || ""} ${r["Sub Mesin"] || ""} ${r["Detail Pekerjaan"] || ""} ${r.Personil || ""} ${r["Sumber Data"] || ""}`.toLowerCase();
-    if (q && !hay.includes(q)) return false;
-    if (machineFilter && r.Mesin !== machineFilter) return false;
-    if (picStatusFilter && (r["Status Pengisian PIC"] || "Menunggu Jawaban PIC") !== picStatusFilter) return false;
-    return true;
-  });
-
-  const tbody = document.getElementById("historyTableBody");
-  if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="13">Tidak ada riwayat pekerjaan yang cocok.</td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = rows.map((r) => `
-    <tr>
-      <td>${escapeHtml(r.Tanggal)}</td>
-      <td><strong>${escapeHtml(r.Mesin)}</strong></td>
-      <td>${escapeHtml(r["Sub Mesin"])}</td>
-      <td>${escapeHtml(r["Jenis Pekerjaan"])}</td>
-      <td>${escapeHtml(r["Detail Pekerjaan"])}</td>
-      <td>${escapeHtml(r["Gejala / Temuan"])}</td>
-      <td>${escapeHtml(r["Analisa Kerusakan"])}</td>
-      <td>${escapeHtml(r["Penyebab / Root Cause"])}</td>
-      <td>${escapeHtml(r["Tindakan Perbaikan"])}</td>
-      <td>${escapeHtml(r["Saran Pemeriksaan"])}</td>
-      <td>${escapeHtml(r.Personil)}</td>
-      <td>${statusBadge(r["Status Pengisian PIC"] || "Menunggu Jawaban PIC")}</td>
-      <td>
-        <button class="btn btn-ghost btn-sm" type="button" onclick="openModalById('${escapeHtml(r["Sumber Data"])}', '${escapeHtml(r["ID Sumber"])}')">
-          Edit
-        </button>
-      </td>
-    </tr>
-  `).join("");
-}
-
-function renderPersonnelTable() {
-  const tbody = document.getElementById("personnelTableBody");
-  if (!state.data.personnel.length) {
-    tbody.innerHTML = `<tr><td colspan="5">Belum ada data rekap personil.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = state.data.personnel.map((p) => `
-    <tr>
-      <td><strong>${escapeHtml(p.Personil)}</strong></td>
-      <td>${escapeHtml(p["Jumlah Pekerjaan"])}</td>
-      <td>${escapeHtml(p.Perawatan)}</td>
-      <td>${escapeHtml(p.Perbaikan)}</td>
-      <td>${escapeHtml(p["Mesin Ditangani"])}</td>
-    </tr>
-  `).join("");
-}
-
-function renderMachinesTable() {
-  const tbody = document.getElementById("machinesTableBody");
-  if (!state.data.machines.length) {
-    tbody.innerHTML = `<tr><td colspan="6">Belum ada data rekap mesin.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = state.data.machines.map((m) => `
-    <tr>
-      <td><strong>${escapeHtml(m.Mesin)}</strong></td>
-      <td>${escapeHtml(m["Jumlah Pekerjaan"])}</td>
-      <td>${escapeHtml(m.Perawatan)}</td>
-      <td>${escapeHtml(m.Perbaikan)}</td>
-      <td>${escapeHtml(m["Sub Mesin"])}</td>
-      <td>${escapeHtml(m["Belum Diisi PIC"])}</td>
-    </tr>
-  `).join("");
-}
-
-function renderAll() {
-  renderStats();
-  populateFilters();
-  renderQueueTable();
-  renderHistoryTable();
-  renderPersonnelTable();
-  renderMachinesTable();
-}
-
-function findHistoryRow(sumberData, idSumber) {
-  return state.data.history.find((r) => {
-    const sameId = String(r["ID Sumber"] || "") === String(idSumber || "");
-    if (!sameId) return false;
-    if (!sumberData) return true;
-    return String(r["Sumber Data"] || "") === String(sumberData);
-  });
-}
-
-function openModalWithRow(row, badgeLabel = "Pertanyaan Periodik PIC") {
-  if (!row) {
-    showToast("Tidak ada pekerjaan pada antrian aktif saat ini.");
-    return;
-  }
-  document.getElementById("modalBadge").textContent = badgeLabel;
-  document.getElementById("modalTitle").textContent = `${row.Mesin || "Mesin"} - ${row.Tanggal || ""}`;
-  document.getElementById("formIdSumber").value = row["ID Sumber"] || "";
-  document.getElementById("formSumberData").value = row["Sumber Data"] || "";
-
-  document.getElementById("modalJobSummary").innerHTML = `
-    <div><strong>PIC / Personil:</strong> ${escapeHtml(row.Personil || "-")}</div>
-    <div><strong>Sub Mesin:</strong> ${escapeHtml(row["Sub Mesin"] || "-")} | <strong>Jenis:</strong> ${escapeHtml(row["Jenis Pekerjaan"] || "-")}</div>
-    <div><strong>Detail Pekerjaan:</strong> ${escapeHtml(row["Detail Pekerjaan"] || "-")}</div>
-  `;
-
-  for (const f of PIC_FIELDS) {
-    document.getElementById(f.id).value = row[f.key] || "";
-  }
-
-  const fb = document.getElementById("modalFeedback");
-  fb.classList.add("hidden");
-  fb.textContent = "";
-
-  const backdrop = document.getElementById("picModalBackdrop");
-  backdrop.classList.remove("hidden");
-  backdrop.setAttribute("aria-hidden", "false");
-}
-
-window.openModalById = function (sumberData, idSumber) {
-  const row = findHistoryRow(sumberData, idSumber);
-  openModalWithRow(row, "Form Jawaban PIC");
+const POPUP_CONFIG = {
+  BATCH_LIMIT_PER_CYCLE: 2,         // Maksimal pertanyaan per siklus periodik agar tidak membebani PIC
+  COOLDOWN_MINUTES: 60,             // Jeda waktu (menit) sebelum siklus pop-up berikutnya muncul
+  INITIAL_DELAY_MS: 3500,           // Pop-up pertama muncul 3.5 detik setelah halaman dibuka
+  CHECK_INTERVAL_MS: 60 * 1000,     // Cek jadwal periodik setiap 1 menit
 };
 
-function closeModal() {
-  const backdrop = document.getElementById("picModalBackdrop");
-  backdrop.classList.add("hidden");
-  backdrop.setAttribute("aria-hidden", "true");
-}
+let dashboardState = {
+  meta: {},
+  records: [],
+  summaryPersonnel: [],
+  summaryMachines: [],
+  activeQueue: [],
+  currentQueueIndex: 0,
+};
 
-function openNextPeriodicPopup() {
-  const activeList = getActiveQueueItems();
-  if (!activeList.length) {
-    showToast("Semua giliran batch aktif saat ini sudah ditinjau/kosong.");
-    return;
-  }
-  const qItem = activeList[state.activeBatchIndex % activeList.length];
-  state.activeBatchIndex += 1;
-  const row = findHistoryRow(qItem["Sumber Data"], qItem["ID Sumber"]) || {
-    "ID Sumber": qItem["ID Sumber"],
-    "Sumber Data": qItem["Sumber Data"] || "",
-    Tanggal: qItem.Tanggal,
-    Mesin: qItem.Mesin,
-    "Sub Mesin": qItem["Sub Mesin"],
-    "Jenis Pekerjaan": qItem["Jenis Pekerjaan"],
-    "Detail Pekerjaan": qItem["Detail Pekerjaan"],
-    Personil: qItem["PIC / Personil"]
-  };
-  openModalWithRow(row, `Giliran Periodik (${((state.activeBatchIndex - 1) % activeList.length) + 1}/${activeList.length})`);
-}
+// ========================= INISIALISASI =========================
+document.addEventListener("DOMContentLoaded", async () => {
+  bindUIEvents();
+  await loadDashboardData();
+  startPeriodicPopupScheduler();
+});
 
-async function handleSaveAnswer(event) {
-  event.preventDefault();
-  const idSumber = document.getElementById("formIdSumber").value;
-  const sumberData = document.getElementById("formSumberData").value;
-  const payload = {
-    id_sumber: idSumber,
-    sumber_data: sumberData,
-    answered_at: new Date().toISOString()
-  };
-  for (const f of PIC_FIELDS) {
-    payload[f.key] = document.getElementById(f.id).value.trim();
-  }
-
-  const row = findHistoryRow(sumberData, idSumber);
-  if (row) {
-    for (const f of PIC_FIELDS) {
-      row[f.key] = payload[f.key];
-    }
-    const stillMissing = PIC_FIELDS.some((f) => !String(row[f.key] || "").trim());
-    row["Status Pengisian PIC"] = stillMissing ? "Menunggu Jawaban PIC" : "Lengkap";
-  }
-
-  const gasUrl = window.DASHBOARD_CONFIG && window.DASHBOARD_CONFIG.gasWebAppUrl;
-  const fb = document.getElementById("modalFeedback");
-  fb.classList.remove("hidden", "ok", "err");
-
-  if (gasUrl && !gasUrl.startsWith("GANTI_")) {
-    try {
-      const res = await fetch(gasUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      fb.textContent = "Jawaban berhasil dikirim ke Google Apps Script / Spreadsheet.";
-      fb.classList.add("ok");
-      showToast("Jawaban PIC tersimpan ke Spreadsheet.");
-    } catch (err) {
-      fb.textContent = `Tersimpan di tampilan sesi ini, namun gagal kirim ke Web App: ${err.message}`;
-      fb.classList.add("err");
-    }
-  } else {
-    fb.textContent = "Tersimpan di sesi browser. Isi gasWebAppUrl di index.html agar tersimpan permanen ke Code.gs/Spreadsheet.";
-    fb.classList.add("ok");
-  }
-
-  renderAll();
-  setTimeout(() => {
-    closeModal();
-  }, 650);
-}
-
-function initEvents() {
+function bindUIEvents() {
+  // Tabs
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll(".tab-content").forEach((c) => c.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById(btn.dataset.tab).classList.add("active");
     });
   });
 
-  document.getElementById("btnOpenPopup").addEventListener("click", openNextPeriodicPopup);
-  document.getElementById("btnNextQueueItem").addEventListener("click", openNextPeriodicPopup);
-  document.getElementById("btnSkipItem").addEventListener("click", openNextPeriodicPopup);
-  document.getElementById("btnCloseModal").addEventListener("click", closeModal);
-  document.getElementById("picAnswerForm").addEventListener("submit", handleSaveAnswer);
-
-  document.getElementById("btnRefreshData").addEventListener("click", async () => {
-    try {
-      await fetchDashboardData();
-      showToast("Data dashboard diperbarui.");
-    } catch (err) {
-      showToast(err.message);
-    }
-  });
-
-  ["queueSearch", "queueStatusFilter", "picFilterSelect"].forEach((id) => {
-    document.getElementById(id).addEventListener("input", renderQueueTable);
-    document.getElementById(id).addEventListener("change", renderQueueTable);
-  });
-
-  ["historySearch", "historyMachineFilter", "historyPicStatusFilter"].forEach((id) => {
-    document.getElementById(id).addEventListener("input", renderHistoryTable);
+  // Filters
+  ["filterMachine", "filterPerson", "filterPicStatus"].forEach((id) => {
     document.getElementById(id).addEventListener("change", renderHistoryTable);
+  });
+  document.getElementById("searchInput").addEventListener("input", renderHistoryTable);
+
+  // Mode PIC Aktif
+  const picSelect = document.getElementById("activePicSelect");
+  picSelect.addEventListener("change", () => {
+    localStorage.setItem(STORAGE_KEYS.ACTIVE_PIC, picSelect.value);
+    updatePendingBadge();
+  });
+
+  // Tombol "Ambil Data" (picu GitHub Actions via Apps Script & muat ulang data dashboard)
+  const btnFetch = document.getElementById("btnFetchData");
+  if (btnFetch) {
+    btnFetch.addEventListener("click", handleFetchDataClick);
+  }
+
+  // Tombol buka pop-up manual
+  document.getElementById("btnTriggerPopup").addEventListener("click", () => {
+    openPeriodicBatch(true);
+  });
+
+  // Modal controls
+  document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+  document.getElementById("btnSnoozeJob").addEventListener("click", snoozeCurrentJob);
+  document.getElementById("picAnswerForm").addEventListener("submit", handleSavePicAnswer);
+
+  // Export CSV
+  document.getElementById("btnExportCsv").addEventListener("click", exportFilteredCsv);
+}
+
+async function handleFetchDataClick() {
+  const btn = document.getElementById("btnFetchData");
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Mengambil Data...";
+
+  try {
+    let triggeredRemote = false;
+    if (APPS_SCRIPT_WEBAPP_URL) {
+      await fetch(APPS_SCRIPT_WEBAPP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "trigger_scrape" }),
+      });
+      triggeredRemote = true;
+    }
+
+    await loadDashboardData();
+
+    if (triggeredRemote) {
+      alert(
+        "Permintaan ambil data telah dikirim ke scraper (GitHub Actions) dan data dashboard telah dimuat ulang.\n" +
+        "Proses scraping biasanya memakan waktu 1-3 menit sebelum data terbaru terbit di GitHub Pages."
+      );
+    } else {
+      alert("Data dashboard telah dimuat ulang dari penyimpanan terbaru.");
+    }
+  } catch (err) {
+    alert(`Gagal memicu ambil data: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+}
+
+// ========================= LOAD & MERGE DATA =========================
+async function loadDashboardData() {
+  try {
+    const res = await fetch(`./data/history_data.json?t=${Date.now()}`);
+    if (!res.ok) throw new Error("Gagal memuat data/history_data.json");
+    const data = await res.json();
+
+    dashboardState.meta = data.meta || {};
+    dashboardState.summaryPersonnel = data.summary_personnel || [];
+    dashboardState.summaryMachines = data.summary_machines || [];
+
+    let records = Array.isArray(data.records) ? data.records : [];
+
+    // Ambil jawaban tersimpan di localStorage (fallback offline) & Google Apps Script
+    const localAnswers = getJsonStorage(STORAGE_KEYS.LOCAL_ANSWERS, {});
+    const remoteAnswers = await fetchRemoteAnswers();
+
+    records = records.map((rec) => {
+      const key = getRecordKey(rec);
+      const ans = { ...(localAnswers[key] || {}), ...(remoteAnswers[key] || {}) };
+      const updated = {
+        ...rec,
+        "Gejala / Temuan": ans["Gejala / Temuan"] || rec["Gejala / Temuan"] || "",
+        "Analisa Kerusakan": ans["Analisa Kerusakan"] || rec["Analisa Kerusakan"] || "",
+        "Penyebab / Root Cause": ans["Penyebab / Root Cause"] || rec["Penyebab / Root Cause"] || "",
+        "Tindakan Perbaikan": ans["Tindakan Perbaikan"] || rec["Tindakan Perbaikan"] || "",
+        "Saran Pemeriksaan": ans["Saran Pemeriksaan"] || rec["Saran Pemeriksaan"] || "",
+      };
+      updated["Status Pengisian PIC"] = isJobComplete(updated) ? "Lengkap" : "Menunggu Jawaban PIC";
+      return updated;
+    });
+
+    dashboardState.records = records;
+    populateFilters();
+    renderAll();
+  } catch (err) {
+    document.getElementById("metaInfo").textContent = `Gagal memuat data: ${err.message}`;
+  }
+}
+
+async function fetchRemoteAnswers() {
+  if (!APPS_SCRIPT_WEBAPP_URL) return {};
+  try {
+    const res = await fetch(`${APPS_SCRIPT_WEBAPP_URL}?action=get_answers&t=${Date.now()}`);
+    const data = await res.json();
+    return (data && data.answers) || {};
+  } catch {
+    return {};
+  }
+}
+
+function getRecordKey(rec) {
+  return `${rec["Sumber Data"] || ""}:${rec["ID Sumber"] || ""}`;
+}
+
+function isJobComplete(rec) {
+  const cols = [
+    "Gejala / Temuan",
+    "Analisa Kerusakan",
+    "Penyebab / Root Cause",
+    "Tindakan Perbaikan",
+    "Saran Pemeriksaan",
+  ];
+  return cols.every((c) => String(rec[c] || "").trim().length > 0);
+}
+
+// ========================= RENDER UI =========================
+function populateFilters() {
+  const machines = [...new Set(dashboardState.records.map((r) => r.Mesin).filter(Boolean))].sort();
+  const peopleSet = new Set();
+  dashboardState.records.forEach((r) => {
+    (r["Personil List"] || []).forEach((p) => peopleSet.add(p));
+  });
+  const people = [...peopleSet].sort();
+
+  const fMachine = document.getElementById("filterMachine");
+  fMachine.innerHTML = `<option value="">Semua Mesin (${machines.length})</option>` +
+    machines.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+
+  const fPerson = document.getElementById("filterPerson");
+  fPerson.innerHTML = `<option value="">Semua Personil (${people.length})</option>` +
+    people.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+
+  const activePicSelect = document.getElementById("activePicSelect");
+  const savedPic = localStorage.getItem(STORAGE_KEYS.ACTIVE_PIC) || "";
+  activePicSelect.innerHTML = `<option value="">-- Semua PIC (Mode Supervisor) --</option>` +
+    people.map((p) => `<option value="${escapeHtml(p)}" ${p === savedPic ? "selected" : ""}>${escapeHtml(p)}</option>`).join("");
+}
+
+function renderAll() {
+  const meta = dashboardState.meta;
+  const total = dashboardState.records.length;
+  const preventive = dashboardState.records.filter((r) => !String(r["Jenis Pekerjaan"]).toLowerCase().includes("perbaikan")).length;
+  const repair = total - preventive;
+  const pending = dashboardState.records.filter((r) => !isJobComplete(r)).length;
+  const complete = total - pending;
+
+  document.getElementById("metaInfo").textContent =
+    `Pembaruan terakhir: ${meta.generated_at || "-"} | Rentang data: ${meta.date_from || "-"} s.d. ${meta.date_to || "-"}`;
+
+  document.getElementById("kpiTotal").textContent = total;
+  document.getElementById("kpiPreventive").textContent = preventive;
+  document.getElementById("kpiRepair").textContent = repair;
+  document.getElementById("kpiPendingPic").textContent = pending;
+  document.getElementById("kpiCompletePic").textContent = complete;
+
+  updatePendingBadge();
+  renderHistoryTable();
+  renderPersonnelTable();
+  renderMachineTable();
+}
+
+function getFilteredRecords() {
+  const m = document.getElementById("filterMachine").value;
+  const p = document.getElementById("filterPerson").value;
+  const st = document.getElementById("filterPicStatus").value;
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+  return dashboardState.records.filter((r) => {
+    if (m && r.Mesin !== m) return false;
+    if (p && !(r["Personil List"] || []).includes(p)) return false;
+    const complete = isJobComplete(r);
+    if (st === "pending" && complete) return false;
+    if (st === "complete" && !complete) return false;
+    if (q) {
+      const hay = `${r["Detail Pekerjaan"]} ${r["Sub Mesin"]} ${r.Mesin} ${r.Personil}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
   });
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
-  initEvents();
-  try {
-    await fetchDashboardData();
-    if (window.DASHBOARD_CONFIG && window.DASHBOARD_CONFIG.autoPopupOnLoad) {
-      const delay = window.DASHBOARD_CONFIG.autoPopupDelayMs || 1200;
-      state.popupTimer = setTimeout(() => {
-        const active = getActiveQueueItems();
-        if (active.length) openNextPeriodicPopup();
-      }, delay);
-    }
-  } catch (err) {
-    document.getElementById("metaSyncTime").textContent = "Gagal memuat JSON";
-    showToast(`Periksa ./data/dashboard_data.json: ${err.message}`);
+function renderHistoryTable() {
+  const rows = getFilteredRecords();
+  const tbody = document.getElementById("historyBody");
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="14" style="text-align:center;padding:24px;">Tidak ada data yang cocok dengan filter.</td></tr>`;
+    return;
   }
-});
+
+  tbody.innerHTML = rows.map((r) => {
+    const complete = isJobComplete(r);
+    const key = escapeHtml(getRecordKey(r));
+    const peopleBadges = (r["Personil List"] || []).map((name) => `<span class="tag-person">${escapeHtml(name)}</span>`).join("") || "-";
+    return `
+      <tr>
+        <td>
+          <button class="btn btn-sm ${complete ? "btn-outline" : "btn-primary"}" onclick="openSingleJobModal('${key}')">
+            ${complete ? "Edit" : "Isi Jawaban"}
+          </button>
+        </td>
+        <td>${escapeHtml(r.Tanggal)}</td>
+        <td>${escapeHtml(r["Jenis Pekerjaan"])}</td>
+        <td><strong>${escapeHtml(r.Mesin || "-")}</strong></td>
+        <td>${escapeHtml(r["Sub Mesin"] || "-")}</td>
+        <td>${escapeHtml(r["Detail Pekerjaan"])}</td>
+        <td>${peopleBadges}</td>
+        ${renderEditableCell(r["Gejala / Temuan"])}
+        ${renderEditableCell(r["Analisa Kerusakan"])}
+        ${renderEditableCell(r["Penyebab / Root Cause"])}
+        ${renderEditableCell(r["Tindakan Perbaikan"])}
+        ${renderEditableCell(r["Saran Pemeriksaan"])}
+        <td>
+          <span class="status-pill ${complete ? "status-complete" : "status-pending"}">
+            ${complete ? "Lengkap" : "Menunggu PIC"}
+          </span>
+        </td>
+        <td>${escapeHtml(r["Sumber Data"])}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderEditableCell(val) {
+  const text = String(val || "").trim();
+  if (!text) return `<td class="cell-empty">Belum diisi</td>`;
+  return `<td>${escapeHtml(text)}</td>`;
+}
+
+function renderPersonnelTable() {
+  const tbody = document.getElementById("personilBody");
+  tbody.innerHTML = dashboardState.summaryPersonnel.map((p) => `
+    <tr>
+      <td><strong>${escapeHtml(p.Personil)}</strong></td>
+      <td>${p["Jumlah Pekerjaan"]}</td>
+      <td>${p.Perawatan}</td>
+      <td>${p.Perbaikan}</td>
+      <td>${escapeHtml((p["Mesin Ditangani"] || []).join(", ") || "-")}</td>
+    </tr>
+  `).join("");
+}
+
+function renderMachineTable() {
+  const tbody = document.getElementById("mesinBody");
+  tbody.innerHTML = dashboardState.summaryMachines.map((m) => `
+    <tr>
+      <td><strong>${escapeHtml(m.Mesin)}</strong></td>
+      <td>${m["Jumlah Pekerjaan"]}</td>
+      <td>${m.Perawatan}</td>
+      <td>${m.Perbaikan}</td>
+      <td>${escapeHtml((m["Sub Mesin"] || []).join(", ") || "-")}</td>
+      <td><strong>${m["Belum Diisi PIC"]}</strong></td>
+    </tr>
+  `).join("");
+}
+
+// ========================= AUTO POP-UP PERIODIK =========================
+function getDueJobsForActivePic(ignoreCooldown = false) {
+  const activePic = document.getElementById("activePicSelect").value;
+  const snoozeMap = getJsonStorage(STORAGE_KEYS.SNOOZE_MAP, {});
+  const now = Date.now();
+
+  return dashboardState.records.filter((r) => {
+    if (isJobComplete(r)) return false;
+    if (activePic && !(r["Personil List"] || []).includes(activePic)) return false;
+    if (!ignoreCooldown) {
+      const nextDue = snoozeMap[getRecordKey(r)] || 0;
+      if (now < nextDue) return false;
+    }
+    return true;
+  });
+}
+
+function updatePendingBadge() {
+  const count = getDueJobsForActivePic(true).length;
+  document.getElementById("pendingBadgeCount").textContent = count;
+}
+
+function startPeriodicPopupScheduler() {
+  setTimeout(() => openPeriodicBatch(false), POPUP_CONFIG.INITIAL_DELAY_MS);
+  setInterval(() => {
+    const modalOpen = !document.getElementById("picPopupModal").classList.contains("hidden");
+    if (!modalOpen) openPeriodicBatch(false);
+  }, POPUP_CONFIG.CHECK_INTERVAL_MS);
+}
+
+function openPeriodicBatch(manualTrigger = false) {
+  const dueJobs = getDueJobsForActivePic(manualTrigger);
+  if (!dueJobs.length) {
+    if (manualTrigger) alert("Semua pekerjaan untuk PIC terpilih sudah terisi lengkap!");
+    return;
+  }
+  dashboardState.activeQueue = dueJobs.slice(0, POPUP_CONFIG.BATCH_LIMIT_PER_CYCLE);
+  dashboardState.currentQueueIndex = 0;
+  showCurrentQueueModal();
+}
+
+window.openSingleJobModal = function (jobKey) {
+  const rec = dashboardState.records.find((r) => getRecordKey(r) === jobKey);
+  if (!rec) return;
+  dashboardState.activeQueue = [rec];
+  dashboardState.currentQueueIndex = 0;
+  showCurrentQueueModal();
+};
+
+function showCurrentQueueModal() {
+  const rec = dashboardState.activeQueue[dashboardState.currentQueueIndex];
+  if (!rec) {
+    closeModal();
+    return;
+  }
+
+  document.getElementById("modalQueueProgress").textContent =
+    `Pertanyaan Periodik ${dashboardState.currentQueueIndex + 1} dari ${dashboardState.activeQueue.length}`;
+
+  document.getElementById("modalJobInfo").innerHTML = `
+    <div><strong>Tanggal:</strong> ${escapeHtml(rec.Tanggal)}</div>
+    <div><strong>Mesin / Sub:</strong> ${escapeHtml(rec.Mesin || "-")} / ${escapeHtml(rec["Sub Mesin"] || "-")}</div>
+    <div><strong>PIC / Personil:</strong> ${escapeHtml((rec["Personil List"] || []).join(", ") || "-")}</div>
+    <div><strong>Sumber:</strong> ${escapeHtml(rec["Sumber Data"])}</div>
+    <div class="full"><strong>Detail Pekerjaan:</strong> ${escapeHtml(rec["Detail Pekerjaan"])}</div>
+  `;
+
+  document.getElementById("formJobKey").value = getRecordKey(rec);
+  document.getElementById("inputGejala").value = rec["Gejala / Temuan"] || "";
+  document.getElementById("inputAnalisa").value = rec["Analisa Kerusakan"] || "";
+  document.getElementById("inputRootCause").value = rec["Penyebab / Root Cause"] || "";
+  document.getElementById("inputTindakan").value = rec["Tindakan Perbaikan"] || "";
+  document.getElementById("inputSaran").value = rec["Saran Pemeriksaan"] || "";
+  document.getElementById("saveFeedback").textContent = "";
+
+  document.getElementById("picPopupModal").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("picPopupModal").classList.add("hidden");
+}
+
+function snoozeCurrentJob() {
+  const key = document.getElementById("formJobKey").value;
+  const snoozeMap = getJsonStorage(STORAGE_KEYS.SNOOZE_MAP, {});
+  snoozeMap[key] = Date.now() + POPUP_CONFIG.COOLDOWN_MINUTES * 60 * 1000;
+  localStorage.setItem(STORAGE_KEYS.SNOOZE_MAP, JSON.stringify(snoozeMap));
+
+  dashboardState.currentQueueIndex += 1;
+  showCurrentQueueModal();
+}
+
+async function handleSavePicAnswer(e) {
+  e.preventDefault();
+  const key = document.getElementById("formJobKey").value;
+  const payload = {
+    "Gejala / Temuan": document.getElementById("inputGejala").value.trim(),
+    "Analisa Kerusakan": document.getElementById("inputAnalisa").value.trim(),
+    "Penyebab / Root Cause": document.getElementById("inputRootCause").value.trim(),
+    "Tindakan Perbaikan": document.getElementById("inputTindakan").value.trim(),
+    "Saran Pemeriksaan": document.getElementById("inputSaran").value.trim(),
+  };
+
+  const localAnswers = getJsonStorage(STORAGE_KEYS.LOCAL_ANSWERS, {});
+  localAnswers[key] = payload;
+  localStorage.setItem(STORAGE_KEYS.LOCAL_ANSWERS, JSON.stringify(localAnswers));
+
+  const rec = dashboardState.records.find((r) => getRecordKey(r) === key);
+  if (rec) {
+    Object.assign(rec, payload);
+    rec["Status Pengisian PIC"] = isJobComplete(rec) ? "Lengkap" : "Menunggu Jawaban PIC";
+  }
+
+  if (APPS_SCRIPT_WEBAPP_URL && rec) {
+    try {
+      await fetch(APPS_SCRIPT_WEBAPP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "save_answer",
+          job_key: key,
+          id_sumber: rec["ID Sumber"],
+          sumber_data: rec["Sumber Data"],
+          answers: payload,
+        }),
+      });
+    } catch (err) {
+      console.warn("Gagal mengirim ke Apps Script:", err);
+    }
+  }
+
+  renderAll();
+  document.getElementById("saveFeedback").textContent = "Tersimpan!";
+  setTimeout(() => {
+    dashboardState.currentQueueIndex += 1;
+    showCurrentQueueModal();
+  }, 450);
+}
+
+// ========================= UTILITAS =========================
+function getJsonStorage(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function exportFilteredCsv() {
+  const rows = getFilteredRecords();
+  const headers = [
+    "Tanggal", "Jenis Pekerjaan", "Mesin", "Sub Mesin", "Detail Pekerjaan",
+    "Personil", "Gejala / Temuan", "Analisa Kerusakan", "Penyebab / Root Cause",
+    "Tindakan Perbaikan", "Saran Pemeriksaan", "Status Pengisian PIC", "Sumber Data", "ID Sumber"
+  ];
+  const csvLines = [headers.join(",")];
+  rows.forEach((r) => {
+    const line = headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(",");
+    csvLines.push(line);
+  });
+  const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `History_Mesin_PMP_${new Date().toISOString().slice(0, 10)}.csv`;
+  link.click();
+}
