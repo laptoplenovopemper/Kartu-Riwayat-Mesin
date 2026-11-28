@@ -1,0 +1,68 @@
+name: Scrape History Mesin PMP & Update GitHub Pages
+
+on:
+  schedule:
+    # Berjalan otomatis setiap hari pukul 07:00, 13:00, dan 19:00 WIB (00:00, 06:00, 12:00 UTC)
+    - cron: "0 0,6,12 * * *"
+  workflow_dispatch:
+    inputs:
+      date_from:
+        description: "Tanggal mulai (YYYY-MM-DD, kosongkan untuk 3 hari terakhir)"
+        required: false
+        default: ""
+      date_to:
+        description: "Tanggal akhir (YYYY-MM-DD, kosongkan untuk hari ini)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-and-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Google Chrome untuk Selenium Headless
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+
+      - name: Install Dependensi Python
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests python-dotenv openpyxl selenium
+
+      - name: Jalankan Scraper PMP & AppSheet
+        env:
+          SCRAPER_USERNAME: ${{ secrets.SCRAPER_USERNAME }}
+          SCRAPER_PASSWORD: ${{ secrets.SCRAPER_PASSWORD }}
+          APPSHEET_APP_ID: ${{ secrets.APPSHEET_APP_ID }}
+          APPSHEET_ACCESS_KEY: ${{ secrets.APPSHEET_ACCESS_KEY }}
+          APPSHEET_TABLE: ${{ secrets.APPSHEET_TABLE }}
+          APPS_SCRIPT_WEBHOOK_URL: ${{ secrets.APPS_SCRIPT_WEBHOOK_URL }}
+          SCRAPER_DATE_FROM: ${{ github.event.inputs.date_from }}
+          SCRAPER_DATE_TO: ${{ github.event.inputs.date_to }}
+        run: |
+          python scraper.py --non-interactive
+
+      - name: Commit & Push Data Terbaru ke GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "Tidak ada perubahan data baru."
+          else
+            git commit -m "chore: update data history mesin PMP ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
