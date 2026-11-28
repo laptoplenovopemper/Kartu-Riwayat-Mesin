@@ -6,8 +6,7 @@
  * - Memunculkan modal pertanyaan satu per satu secara periodik (bukan sekaligus)
  */
 
-const APPS_SCRIPT_WEBAPP_URL = "__APPS_SCRIPT_WEBHOOK_URL__";
-
+const APPS_SCRIPT_WEBAPP_URL = "__APPS_SCRIPT_WEBAPP_URL__";
 const STORAGE_KEYS = {
   ACTIVE_PIC: "pmp_active_pic",
   SNOOZE_MAP: "pmp_pic_snooze_map",
