@@ -1,6 +1,6 @@
 /**
  * Dashboard & Scheduler Auto Pop-up Periodik untuk Pertanyaan PIC
- * - Membaca data hasil scrape dari ./data/history_data.json
+ * - Membaca data hasil scrape dari ./data/dashboard_data.json atau ./data/history_data.json
  * - Mengambil jawaban PIC terbaru dari Google Apps Script Web App (jika dikonfigurasi)
  * - Memicu workflow GitHub Actions melalui tombol "Ambil Data" (via Apps Script) & me-refresh data
  * - Memunculkan modal pertanyaan satu per satu secara periodik (bukan sekaligus)
@@ -121,8 +121,13 @@ async function handleFetchDataClick() {
 // ========================= LOAD & MERGE DATA =========================
 async function loadDashboardData() {
   try {
-    const res = await fetch(`./data/history_data.json?t=${Date.now()}`);
-    if (!res.ok) throw new Error("Gagal memuat data/history_data.json");
+    let res = await fetch(`./data/dashboard_data.json?t=${Date.now()}`);
+    if (!res.ok) {
+      res = await fetch(`./data/history_data.json?t=${Date.now()}`);
+    }
+    if (!res.ok) {
+      throw new Error("File data/dashboard_data.json maupun data/history_data.json belum tersedia di repository.");
+    }
     const data = await res.json();
 
     dashboardState.meta = data.meta || {};
@@ -135,16 +140,30 @@ async function loadDashboardData() {
     const localAnswers = getJsonStorage(STORAGE_KEYS.LOCAL_ANSWERS, {});
     const remoteAnswers = await fetchRemoteAnswers();
 
-    records = records.map((rec) => {
+    records = records.map((raw) => {
+      const rec = {
+        ...raw,
+        "Tanggal": raw["Tanggal"] ?? raw["tanggal"] ?? "",
+        "Jenis Pekerjaan": raw["Jenis Pekerjaan"] ?? raw["jenis_pekerjaan"] ?? "",
+        "Mesin": raw["Mesin"] ?? raw["mesin"] ?? "",
+        "Sub Mesin": raw["Sub Mesin"] ?? raw["sub_mesin"] ?? "",
+        "Detail Pekerjaan": raw["Detail Pekerjaan"] ?? raw["detail_pekerjaan"] ?? "",
+        "Personil": raw["Personil"] ?? raw["personil"] ?? "",
+        "Personil List": Array.isArray(raw["Personil List"])
+          ? raw["Personil List"]
+          : (Array.isArray(raw["personil_list"]) ? raw["personil_list"] : []),
+        "Sumber Data": raw["Sumber Data"] ?? raw["sumber_data"] ?? "",
+        "ID Sumber": raw["ID Sumber"] ?? raw["id_sumber"] ?? "",
+      };
       const key = getRecordKey(rec);
       const ans = { ...(localAnswers[key] || {}), ...(remoteAnswers[key] || {}) };
       const updated = {
         ...rec,
-        "Gejala / Temuan": ans["Gejala / Temuan"] || rec["Gejala / Temuan"] || "",
-        "Analisa Kerusakan": ans["Analisa Kerusakan"] || rec["Analisa Kerusakan"] || "",
-        "Penyebab / Root Cause": ans["Penyebab / Root Cause"] || rec["Penyebab / Root Cause"] || "",
-        "Tindakan Perbaikan": ans["Tindakan Perbaikan"] || rec["Tindakan Perbaikan"] || "",
-        "Saran Pemeriksaan": ans["Saran Pemeriksaan"] || rec["Saran Pemeriksaan"] || "",
+        "Gejala / Temuan": ans["Gejala / Temuan"] || rec["Gejala / Temuan"] || raw["gejala_temuan"] || "",
+        "Analisa Kerusakan": ans["Analisa Kerusakan"] || rec["Analisa Kerusakan"] || raw["analisa_kerusakan"] || "",
+        "Penyebab / Root Cause": ans["Penyebab / Root Cause"] || rec["Penyebab / Root Cause"] || raw["penyebab_root_cause"] || "",
+        "Tindakan Perbaikan": ans["Tindakan Perbaikan"] || rec["Tindakan Perbaikan"] || raw["tindakan_perbaikan"] || "",
+        "Saran Pemeriksaan": ans["Saran Pemeriksaan"] || rec["Saran Pemeriksaan"] || raw["saran_pemeriksaan"] || "",
       };
       updated["Status Pengisian PIC"] = isJobComplete(updated) ? "Lengkap" : "Menunggu Jawaban PIC";
       return updated;
@@ -299,29 +318,35 @@ function renderEditableCell(val) {
 
 function renderPersonnelTable() {
   const tbody = document.getElementById("personilBody");
-  tbody.innerHTML = dashboardState.summaryPersonnel.map((p) => `
-    <tr>
-      <td><strong>${escapeHtml(p.Personil)}</strong></td>
-      <td>${p["Jumlah Pekerjaan"]}</td>
-      <td>${p.Perawatan}</td>
-      <td>${p.Perbaikan}</td>
-      <td>${escapeHtml((p["Mesin Ditangani"] || []).join(", ") || "-")}</td>
-    </tr>
-  `).join("");
+  tbody.innerHTML = dashboardState.summaryPersonnel.map((p) => {
+    const mesinList = p["Mesin Ditangani"] || p["mesin_ditangani"] || [];
+    return `
+      <tr>
+        <td><strong>${escapeHtml(p.Personil || p.personil || "-")}</strong></td>
+        <td>${p["Jumlah Pekerjaan"] ?? p.jumlah_pekerjaan ?? 0}</td>
+        <td>${p.Perawatan ?? p.perawatan ?? 0}</td>
+        <td>${p.Perbaikan ?? p.perbaikan ?? 0}</td>
+        <td>${escapeHtml(Array.isArray(mesinList) ? mesinList.join(", ") : (mesinList || "-"))}</td>
+      </tr>
+    `;
+  }).join("");
 }
 
 function renderMachineTable() {
   const tbody = document.getElementById("mesinBody");
-  tbody.innerHTML = dashboardState.summaryMachines.map((m) => `
-    <tr>
-      <td><strong>${escapeHtml(m.Mesin)}</strong></td>
-      <td>${m["Jumlah Pekerjaan"]}</td>
-      <td>${m.Perawatan}</td>
-      <td>${m.Perbaikan}</td>
-      <td>${escapeHtml((m["Sub Mesin"] || []).join(", ") || "-")}</td>
-      <td><strong>${m["Belum Diisi PIC"]}</strong></td>
-    </tr>
-  `).join("");
+  tbody.innerHTML = dashboardState.summaryMachines.map((m) => {
+    const subList = m["Sub Mesin"] || m["sub_mesin"] || [];
+    return `
+      <tr>
+        <td><strong>${escapeHtml(m.Mesin || m.mesin || "-")}</strong></td>
+        <td>${m["Jumlah Pekerjaan"] ?? m.jumlah_pekerjaan ?? 0}</td>
+        <td>${m.Perawatan ?? m.perawatan ?? 0}</td>
+        <td>${m.Perbaikan ?? m.perbaikan ?? 0}</td>
+        <td>${escapeHtml(Array.isArray(subList) ? subList.join(", ") : (subList || "-"))}</td>
+        <td><strong>${m["Belum Diisi PIC"] ?? m.belum_diisi_pic ?? 0}</strong></td>
+      </tr>
+    `;
+  }).join("");
 }
 
 // ========================= AUTO POP-UP PERIODIK =========================
