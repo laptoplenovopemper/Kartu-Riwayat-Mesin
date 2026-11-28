@@ -50,8 +50,8 @@ jobs:
           APPSHEET_ACCESS_KEY: ${{ secrets.APPSHEET_ACCESS_KEY }}
           APPSHEET_TABLE: ${{ secrets.APPSHEET_TABLE }}
           APPS_SCRIPT_WEBHOOK_URL: ${{ secrets.APPS_SCRIPT_WEBHOOK_URL }}
-          SCRAPER_DATE_FROM: ${{ github.event.inputs.date_from }}
-          SCRAPER_DATE_TO: ${{ github.event.inputs.date_to }}
+          DATE_FROM: ${{ github.event.inputs.date_from }}
+          DATE_TO: ${{ github.event.inputs.date_to }}
         run: |
           python scraper.py --non-interactive
 
