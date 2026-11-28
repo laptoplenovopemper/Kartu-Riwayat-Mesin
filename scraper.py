@@ -676,4 +676,279 @@ def update_and_select_periodic_questions(all_rows, batch_size=DEFAULT_BATCH_SIZE
             "Jumlah Terkirim": entry.get("sent_count", 0),
             "Terakhir Dikirim": entry.get("last_sent_at", ""),
             "Jadwal Kirim Berikutnya": next_due_disp,
-            "Draft Pesan Pertanyaan PIC": build_pic_question_message(r, missing_cols
+            "Draft Pesan Pertanyaan PIC": build_pic_question_message(r, missing_cols),
+        })
+
+    return selected_batch, excel_queue_rows
+
+
+def write_excel_workbook(history_rows, queue_rows, date_from, date_to):
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    period_label = format_mmm_yy(date_to)
+    excel_path = os.path.join(OUTPUT_DIR, f"History_Mesin_PMP_{period_label}.xlsx")
+
+    wb = Workbook()
+    ws_all = wb.active
+    ws_all.title = sanitize_sheet_title("Semua History", set())
+
+    header_fill = PatternFill(start_color="1E3A8A", end_color="1E3A8A", fill_type="solid")
+    header_font = Font(color="FFFFFF", bold=True, size=10)
+
+    def populate_sheet(ws, rows):
+        ws.append(HISTORY_HEADERS)
+        for col_idx in range(1, len(HISTORY_HEADERS) + 1):
+            cell = ws.cell(row=1, column=col_idx)
+            cell.fill = header_fill
+            cell.font = header_font
+            cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        ws.freeze_panes = "A2"
+
+        for r in rows:
+            tgl = r.get("Tanggal")
+            tgl_val = tgl if isinstance(tgl, (date, datetime)) else str(tgl or "")
+            row_vals = [
+                tgl_val,
+                r.get("Waktu Mulai", ""),
+                r.get("Waktu Selesai", ""),
+                r.get("Durasi (menit)", None),
+                r.get("Jenis Pekerjaan", ""),
+                r.get("Mesin", ""),
+                r.get("Sub Mesin", ""),
+                r.get("Detail Pekerjaan", ""),
+                r.get("Gejala / Temuan", ""),
+                r.get("Analisa Kerusakan", ""),
+                r.get("Penyebab / Root Cause", ""),
+                r.get("Tindakan Perbaikan", ""),
+                r.get("Saran Pemeriksaan", ""),
+                r.get("Status Pengisian PIC", "Menunggu Jawaban PIC"),
+                r.get("Personil", ""),
+                r.get("Status", ""),
+                r.get("Sumber Data", ""),
+                r.get("ID Sumber", ""),
+            ]
+            ws.append(row_vals)
+
+        for col_idx in range(1, len(HISTORY_HEADERS) + 1):
+            col_letter = get_column_letter(col_idx)
+            ws.column_dimensions[col_letter].width = 20
+
+    populate_sheet(ws_all, history_rows)
+
+    used_titles = {ws_all.title.lower()}
+    by_machine = defaultdict(list)
+    for r in history_rows:
+        by_machine[r.get("Mesin") or "Tanpa Mesin"].append(r)
+
+    for machine_name in sorted(by_machine.keys()):
+        ws_m = wb.create_sheet(title=sanitize_sheet_title(machine_name, used_titles))
+        populate_sheet(ws_m, by_machine[machine_name])
+
+    ws_q = wb.create_sheet(title=sanitize_sheet_title("Antrian PIC", used_titles))
+    ws_q.append(QUEUE_HEADERS)
+    for col_idx in range(1, len(QUEUE_HEADERS) + 1):
+        c = ws_q.cell(row=1, column=col_idx)
+        c.fill = header_fill
+        c.font = header_font
+    ws_q.freeze_panes = "A2"
+    for qr in queue_rows:
+        ws_q.append([qr.get(h, "") for h in QUEUE_HEADERS])
+
+    wb.save(excel_path)
+    print(f"    File Excel tersimpan: {excel_path}")
+    return excel_path
+
+
+def build_summaries(history_rows):
+    person_stats = defaultdict(lambda: {
+        "Personil": "",
+        "Jumlah Pekerjaan": 0,
+        "Perawatan": 0,
+        "Perbaikan": 0,
+        "Mesin Ditangani": set(),
+    })
+    machine_stats = defaultdict(lambda: {
+        "Mesin": "",
+        "Jumlah Pekerjaan": 0,
+        "Perawatan": 0,
+        "Perbaikan": 0,
+        "Sub Mesin": set(),
+        "Belum Diisi PIC": 0,
+    })
+
+    for r in history_rows:
+        jtype = str(r.get("Jenis Pekerjaan") or "")
+        is_repair = "perbaikan" in jtype.lower()
+        machine = str(r.get("Mesin") or "").strip() or "Tanpa Mesin"
+        sub = str(r.get("Sub Mesin") or "").strip()
+        missing = bool(get_missing_pic_columns(r))
+
+        m_entry = machine_stats[machine]
+        m_entry["Mesin"] = machine
+        m_entry["Jumlah Pekerjaan"] += 1
+        if is_repair:
+            m_entry["Perbaikan"] += 1
+        else:
+            m_entry["Perawatan"] += 1
+        if sub:
+            m_entry["Sub Mesin"].add(sub)
+        if missing:
+            m_entry["Belum Diisi PIC"] += 1
+
+        people = split_people(r.get("Personil", ""), r.get("Sumber Data", ""))
+        for p_name in people:
+            p_entry = person_stats[p_name]
+            p_entry["Personil"] = p_name
+            p_entry["Jumlah Pekerjaan"] += 1
+            if is_repair:
+                p_entry["Perbaikan"] += 1
+            else:
+                p_entry["Perawatan"] += 1
+            if machine:
+                p_entry["Mesin Ditangani"].add(machine)
+
+    summary_personnel = sorted(
+        [
+            {
+                "Personil": v["Personil"],
+                "Jumlah Pekerjaan": v["Jumlah Pekerjaan"],
+                "Perawatan": v["Perawatan"],
+                "Perbaikan": v["Perbaikan"],
+                "Mesin Ditangani": sorted(v["Mesin Ditangani"]),
+            }
+            for v in person_stats.values()
+        ],
+        key=lambda x: (-x["Jumlah Pekerjaan"], x["Personil"]),
+    )
+
+    summary_machines = sorted(
+        [
+            {
+                "Mesin": v["Mesin"],
+                "Jumlah Pekerjaan": v["Jumlah Pekerjaan"],
+                "Perawatan": v["Perawatan"],
+                "Perbaikan": v["Perbaikan"],
+                "Sub Mesin": sorted(v["Sub Mesin"]),
+                "Belum Diisi PIC": v["Belum Diisi PIC"],
+            }
+            for v in machine_stats.values()
+        ],
+        key=lambda x: (-x["Jumlah Pekerjaan"], x["Mesin"]),
+    )
+
+    return summary_personnel, summary_machines
+
+
+def export_dashboard_json(history_rows, date_from, date_to):
+    data_dir = os.path.dirname(DASHBOARD_JSON_PATH)
+    os.makedirs(data_dir, exist_ok=True)
+
+    serialized_records = []
+    for r in history_rows:
+        tgl = r.get("Tanggal")
+        tgl_str = tgl.isoformat() if isinstance(tgl, (date, datetime)) else str(tgl or "")
+        people_list = split_people(r.get("Personil", ""), r.get("Sumber Data", ""))
+        serialized_records.append({
+            "Tanggal": tgl_str,
+            "Waktu Mulai": r.get("Waktu Mulai", ""),
+            "Waktu Selesai": r.get("Waktu Selesai", ""),
+            "Durasi (menit)": r.get("Durasi (menit)", None),
+            "Jenis Pekerjaan": r.get("Jenis Pekerjaan", ""),
+            "Mesin": r.get("Mesin", ""),
+            "Sub Mesin": r.get("Sub Mesin", ""),
+            "Detail Pekerjaan": r.get("Detail Pekerjaan", ""),
+            "Gejala / Temuan": r.get("Gejala / Temuan", ""),
+            "Analisa Kerusakan": r.get("Analisa Kerusakan", ""),
+            "Penyebab / Root Cause": r.get("Penyebab / Root Cause", ""),
+            "Tindakan Perbaikan": r.get("Tindakan Perbaikan", ""),
+            "Saran Pemeriksaan": r.get("Saran Pemeriksaan", ""),
+            "Status Pengisian PIC": r.get("Status Pengisian PIC", "Menunggu Jawaban PIC"),
+            "Personil": r.get("Personil", ""),
+            "Personil List": people_list,
+            "Status": r.get("Status", ""),
+            "Sumber Data": r.get("Sumber Data", ""),
+            "ID Sumber": r.get("ID Sumber", ""),
+        })
+
+    summary_personnel, summary_machines = build_summaries(history_rows)
+
+    payload = {
+        "meta": {
+            "generated_at": datetime.now(TZ).strftime("%Y-%m-%d %H:%M:%S WIB"),
+            "date_from": date_from.isoformat(),
+            "date_to": date_to.isoformat(),
+            "total_records": len(serialized_records),
+        },
+        "records": serialized_records,
+        "summary_personnel": summary_personnel,
+        "summary_machines": summary_machines,
+    }
+
+    with open(DASHBOARD_JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    history_json_path = os.path.join(data_dir, "history_data.json")
+    with open(history_json_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    print(f"    JSON tersimpan: {DASHBOARD_JSON_PATH} & {history_json_path}")
+
+
+def sync_jobs_to_apps_script(history_rows):
+    webhook_url = os.getenv("APPS_SCRIPT_WEBHOOK_URL", "").strip()
+    if not webhook_url or not history_rows:
+        return
+    try:
+        payload_rows = []
+        for r in history_rows:
+            tgl = r.get("Tanggal")
+            tgl_str = tgl.isoformat() if isinstance(tgl, (date, datetime)) else str(tgl or "")
+            payload_rows.append({
+                "Sumber Data": r.get("Sumber Data", ""),
+                "ID Sumber": r.get("ID Sumber", ""),
+                "Tanggal": tgl_str,
+                "Waktu Mulai": r.get("Waktu Mulai", ""),
+                "Waktu Selesai": r.get("Waktu Selesai", ""),
+                "Durasi (menit)": r.get("Durasi (menit)", ""),
+                "Jenis Pekerjaan": r.get("Jenis Pekerjaan", ""),
+                "Mesin": r.get("Mesin", ""),
+                "Sub Mesin": r.get("Sub Mesin", ""),
+                "Detail Pekerjaan": r.get("Detail Pekerjaan", ""),
+                "Gejala / Temuan": r.get("Gejala / Temuan", ""),
+                "Analisa Kerusakan": r.get("Analisa Kerusakan", ""),
+                "Penyebab / Root Cause": r.get("Penyebab / Root Cause", ""),
+                "Tindakan Perbaikan": r.get("Tindakan Perbaikan", ""),
+                "Saran Pemeriksaan": r.get("Saran Pemeriksaan", ""),
+                "Status Pengisian PIC": r.get("Status Pengisian PIC", "Menunggu Jawaban PIC"),
+                "Personil": r.get("Personil", ""),
+                "Status": r.get("Status", ""),
+            })
+
+        resp = requests.post(
+            webhook_url,
+            json={"action": "sync_jobs", "records": payload_rows},
+            timeout=60,
+        )
+        print(f"    Sinkronisasi ke Apps Script: HTTP {resp.status_code}")
+    except Exception as exc:
+        print(f"    Peringatan sinkronisasi Apps Script: {exc}")
+
+
+def main():
+    date_from, date_to = ask_date_range()
+    print(f"Rentang tanggal aktif: {date_from.isoformat()} s.d. {date_to.isoformat()}")
+
+    job_rows = scrape_job_pmp(date_from, date_to)
+    appsheet_rows = scrape_appsheet(date_from, date_to)
+
+    print("\n[3/3] Mengolah data, antrian pertanyaan PIC & mengekspor hasil...")
+    history_rows = enrich_rows(job_rows + appsheet_rows)
+    _, queue_rows = update_and_select_periodic_questions(history_rows)
+
+    write_excel_workbook(history_rows, queue_rows, date_from, date_to)
+    export_dashboard_json(history_rows, date_from, date_to)
+    sync_jobs_to_apps_script(history_rows)
+    print("\nSelesai!")
+
+
+if __name__ == "__main__":
+    main()
