@@ -1,959 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-09 17:08:09 WIB",
-    "date_from": "2026-12-06",
-    "date_to": "2026-12-09",
-    "total_records": 118
+    "generated_at": "2026-12-10 09:34:44 WIB",
+    "date_from": "2026-12-07",
+    "date_to": "2026-12-10",
+    "total_records": 99
   },
   "records": [
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "07:35",
-      "Durasi (menit)": 210.0,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "BALLMILL 5T",
-      "Sub Mesin": "LAINNYA",
-      "Detail Pekerjaan": "Bongkar gearbox & as gear pinion Ballmil 5T",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Defit",
-      "Personil List": [
-        "Defit"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "594256575d08e57158fca1c1"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "03:35",
-      "Waktu Selesai": "05:35",
-      "Durasi (menit)": 120.0,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "DRYER FC",
-      "Sub Mesin": "DUST COLLECTOR",
-      "Detail Pekerjaan": "Perbaikan sambung conveyor output dryer",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Achmad Wachid",
-      "Personil List": [
-        "Achmad Wachid"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "bdc49d6ccb2a9d66b384c85b"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "00:00",
-      "Durasi (menit)": 60.0,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "ERMILL TIMUR",
-      "Sub Mesin": "LAINNYA",
-      "Detail Pekerjaan": "Perbaikan pneumatik pusher bag lifter ErMill 2",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Gunarko",
-      "Personil List": [
-        "Gunarko"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "881a8bd00b127bfad55914d0"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:20",
-      "Waktu Selesai": "00:40",
-      "Durasi (menit)": 20.0,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "FS 1",
-      "Sub Mesin": "DESTACKING MACHINE",
-      "Detail Pekerjaan": "Perbaikan baut support Scrapper template linier DM",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Defit",
-      "Personil List": [
-        "Defit"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "36c34094e41ad8cac6031f7c"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "01:30",
-      "Durasi (menit)": 25.0,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "FS 3",
-      "Sub Mesin": "STACKING MACHINE",
-      "Detail Pekerjaan": "Setting inverter motor carriage stacking",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Edy Santoso",
-      "Personil List": [
-        "Edy Santoso"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "c850ce7ce534d92853773eef"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:45",
-      "Waktu Selesai": "01:30",
-      "Durasi (menit)": 45.0,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "FS 3",
-      "Sub Mesin": "DESTACKING MACHINE ATC",
-      "Detail Pekerjaan": "Sambung rantai besar transboder autoclave",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Defit",
-      "Personil List": [
-        "Defit"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "637bee182691a7ba3c7e7d35"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "07:25",
-      "Durasi (menit)": 20.0,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "FS 5",
-      "Sub Mesin": "STACKING MACHINE",
-      "Detail Pekerjaan": "Ganti rantai coupling motor pompa afval mixer",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Gunarko",
-      "Personil List": [
-        "Gunarko"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "1ce8a7c5eb36d335fca75060"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "03:25",
-      "Waktu Selesai": "05:25",
-      "Durasi (menit)": 120.0,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "FS 5",
-      "Sub Mesin": "STACKING MACHINE",
-      "Detail Pekerjaan": "Ganti bearing roda kereta 6 pcs",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Gunarko",
-      "Personil List": [
-        "Gunarko"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "ed48632ebc7420aab1da21f1"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "06:15",
-      "Durasi (menit)": 10.0,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "FS 6",
-      "Sub Mesin": "MIXER",
-      "Detail Pekerjaan": "Koneksi kabel pompa celup area pit final mixer",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Samuel",
-      "Personil List": [
-        "Samuel"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "b934d4e6ac482fe1411724bb"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "01:30",
-      "Durasi (menit)": 25.0,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "FS 6",
-      "Sub Mesin": "STACKING MACHINE",
-      "Detail Pekerjaan": "Ganti remes pompa afval mixer",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Achmad Wachid",
-      "Personil List": [
-        "Achmad Wachid"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "eabd83d9a12b8628dd8f00b7"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "01:40",
-      "Waktu Selesai": "00:00",
-      "Durasi (menit)": 30.0,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "FS 6",
-      "Sub Mesin": "STACKING MACHINE",
-      "Detail Pekerjaan": "Perbaikan kabel control motor winch stacking",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Samuel",
-      "Personil List": [
-        "Samuel"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "e477f4f8ca96da539b80a6f6"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "06:15",
-      "Waktu Selesai": "06:35",
-      "Durasi (menit)": 20.0,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "FS 6",
-      "Sub Mesin": "MIXER",
-      "Detail Pekerjaan": "Perbaikan vahley power OHC, keluar jalur",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Samuel",
-      "Personil List": [
-        "Samuel"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "1f6c048b49d27f81d04476af"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "06:35",
-      "Waktu Selesai": "06:45",
-      "Durasi (menit)": 10.0,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "FS 6",
-      "Sub Mesin": "STACKING MACHINE",
-      "Detail Pekerjaan": "Koneksi kabel pompa celup area pit afval mixer",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Samuel",
-      "Personil List": [
-        "Samuel"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "671b30db566e7264d5f174cb"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "01:30",
-      "Durasi (menit)": 25.0,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "FS 7",
-      "Sub Mesin": "DESTACKING MACHINE",
-      "Detail Pekerjaan": "Perbaikan baut support jembatan pembagi template lifter 4 DM",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Achmad Wachid",
-      "Personil List": [
-        "Achmad Wachid"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "7d9b9ba82eee797645033be4"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "01:35",
-      "Waktu Selesai": "02:35",
-      "Durasi (menit)": 60.0,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "FS 7",
-      "Sub Mesin": "MIXER",
-      "Detail Pekerjaan": "Ganti motor pompa slury",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Samuel , Diky Sofyansyah Taufik , Edy Santoso",
-      "Personil List": [
-        "Samuel",
-        "Diky Sofyansyah Taufik",
-        "Edy Santoso"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "4efa1df433b5e5ac57764d82"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "03:35",
-      "Waktu Selesai": "03:55",
-      "Durasi (menit)": 20.0,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "FS 7",
-      "Sub Mesin": "MIXER",
-      "Detail Pekerjaan": "Perbaikan motor screw PE",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Samuel",
-      "Personil List": [
-        "Samuel"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "975bf021a888c42c019cc4e2"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "10:00",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Perbaikan elektrikal dinamo stater",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Aris Uswantoro , Agus Susilo",
-      "Personil List": [
-        "Aris Uswantoro",
-        "Agus Susilo"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "ee6864d3c58c44dffdda13de"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "16:20",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Perbaiki elektrikal injeksi pump ganti engine mounting.ganti cup sub air cleaner",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Aris Uswantoro , Agus Susilo",
-      "Personil List": [
-        "Aris Uswantoro",
-        "Agus Susilo"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "8d1e95646b768eb4df80d491"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "16:00",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Ripair transmisi",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Sugiarto",
-      "Personil List": [
-        "Sugiarto"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "4cc639e17e2cf427a063a929"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "15:20",
-      "Durasi (menit)": 36806.0,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Ripair axle goodsense",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Aris Uswantoro",
-      "Personil List": [
-        "Aris Uswantoro"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "2f5fb8f42767f9c6feb8b2bc"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "00:00",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "KENDARAAN OPERASIONAL",
-      "Detail Pekerjaan": "Lepas water pump mobil L300",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Ronni Setiawan",
-      "Personil List": [
-        "Ronni Setiawan"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "55b3992c369edca3fd0d215e"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "09:00",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Perbaikan master kopling,ngemposs,ganti baru",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Agus Susilo",
-      "Personil List": [
-        "Agus Susilo"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "d56999767a00bebed429e846"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "12:00",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Perawatan Berkala",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Turun mesin ada keanehan suara mesin untuk pengecekan engine",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Dwi Wahyu Mustofa",
-      "Personil List": [
-        "Dwi Wahyu Mustofa"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "f5480203a34b8199ad0ed9cb"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "00:00",
-      "Waktu Selesai": "11:30",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Bongkar ban dalam dari vleg uk 28x9x15 3pcs",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Agus Susilo",
-      "Personil List": [
-        "Agus Susilo"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "ffd3c6868399293df901b946"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "01:00",
-      "Waktu Selesai": "03:00",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Lengkapi axle pasang hub kanan-kiri + oli gardan 3L +oli hyd 5L isi minyak rem",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Ahmad Mundir",
-      "Personil List": [
-        "Ahmad Mundir"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "391c7189bcbf8018d8a428b0"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "04:30",
-      "Waktu Selesai": "05:00",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Pengisian accu lemah perbaiki ganti altenator",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Ahmad Mundir",
-      "Personil List": [
-        "Ahmad Mundir"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "48fe06f75ba87a762f2979a5"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "07:00",
-      "Waktu Selesai": "07:30",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Murbaut hilang pasang baru",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Aris Uswantoro",
-      "Personil List": [
-        "Aris Uswantoro"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "aee073c425f32bb3e0af9e72"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "08:20",
-      "Waktu Selesai": "08:40",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Greasing unit",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Agus Susilo",
-      "Personil List": [
-        "Agus Susilo"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "e6b027ce638d67eb8665daeb"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "09:00",
-      "Waktu Selesai": "09:20",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Greasing unit",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Agus Susilo",
-      "Personil List": [
-        "Agus Susilo"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "be766c2abdeeb95e2c8c61cb"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "09:00",
-      "Waktu Selesai": "11:30",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "KENDARAAN OPERASIONAL",
-      "Detail Pekerjaan": "Pasang selang oli mesin truk CDD",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Ronni Setiawan",
-      "Personil List": [
-        "Ronni Setiawan"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "b71e4e4b2c92466e117df36c"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "09:40",
-      "Waktu Selesai": "09:55",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Greasing unit",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Agus Susilo",
-      "Personil List": [
-        "Agus Susilo"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "7e4d0b21b2b5b0003fdec16c"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "10:00",
-      "Waktu Selesai": "10:15",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Greasing unit",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Agus Susilo",
-      "Personil List": [
-        "Agus Susilo"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "2ff39afdea77e7fd2a2b3675"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "14:00",
-      "Waktu Selesai": "15:40",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Perbaikan elektrikal stater dan ganti Switch kontak",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Agus Susilo",
-      "Personil List": [
-        "Agus Susilo"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "8614fef611f102ce496129e0"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "16:30",
-      "Waktu Selesai": "17:40",
-      "Durasi (menit)": 36800.0,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Progres lepas engine",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Ahmad Mundir , Agus Susilo",
-      "Personil List": [
-        "Ahmad Mundir",
-        "Agus Susilo"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "77679a822fa6edc339464181"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "18:20",
-      "Waktu Selesai": "18:30",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "isi oli mesin 3L",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Ahmad Mundir",
-      "Personil List": [
-        "Ahmad Mundir"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "53d9889891935814f8551ba8"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "19:00",
-      "Waktu Selesai": "19:40",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "progres lepas bospum",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Ahmad Mundir",
-      "Personil List": [
-        "Ahmad Mundir"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "21d67b497454415cdebe9b8a"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "20:00",
-      "Waktu Selesai": "20:30",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Ban depan kanan bocor bongkar ganti spare",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Muhammad Nabil",
-      "Personil List": [
-        "Muhammad Nabil"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "8a988473008fba425571a876"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "20:00",
-      "Waktu Selesai": "20:30",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Ban depan kanan bocor bongkar pasang ganti spare",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Ahmad Mundir",
-      "Personil List": [
-        "Ahmad Mundir"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "787e51ff6bfaa0fe2fa02fc1"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "20:00",
-      "Waktu Selesai": "20:30",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Ban depan kanan bocor bongkar pasang ganti spare",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Muhammad Nabil",
-      "Personil List": [
-        "Muhammad Nabil"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "6bc842327ea74fe37a312b12"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "22:00",
-      "Waktu Selesai": "23:00",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Elektrikal shoot ganti kabe dan slector",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Muhammad Nabil",
-      "Personil List": [
-        "Muhammad Nabil"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "53a34771f216927ee36ce378"
-    },
-    {
-      "Tanggal": "2026-12-06",
-      "Waktu Mulai": "22:00",
-      "Waktu Selesai": "23:00",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "UTILITY",
-      "Sub Mesin": "FORKLIFT",
-      "Detail Pekerjaan": "Perbaikan lampu depan mati ganti bolam",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Muhammad Nabil",
-      "Personil List": [
-        "Muhammad Nabil"
-      ],
-      "Status": "",
-      "Sumber Data": "AppSheet",
-      "ID Sumber": "43ae97664af248f8b72f0e5f"
-    },
     {
       "Tanggal": "2026-12-07",
       "Waktu Mulai": "",
@@ -976,7 +28,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "c26d3021c706b56e30fd29ad"
+      "ID Sumber": "cea6814e2bf94f1525aa128f"
     },
     {
       "Tanggal": "2026-12-07",
@@ -1001,7 +53,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "f2fd1857dc260011d2945b9b"
+      "ID Sumber": "5cdb1faa588c04bc0cb77d35"
     },
     {
       "Tanggal": "2026-12-07",
@@ -1025,7 +77,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "fd354ab88e085eab7290fc17"
+      "ID Sumber": "d7e95390bf66f0513eb14442"
     },
     {
       "Tanggal": "2026-12-07",
@@ -1048,7 +100,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "7eee9f7d31cdcbce717d2d54"
+      "ID Sumber": "910ebe9d24bc46128728a80d"
     },
     {
       "Tanggal": "2026-12-07",
@@ -1073,7 +125,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "4bbf062cd99d2dba296d189c"
+      "ID Sumber": "8f710f6451e713c16aa011b2"
     },
     {
       "Tanggal": "2026-12-07",
@@ -1098,7 +150,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "216dbdd793ef4e7de2ea117d"
+      "ID Sumber": "739cc6634db107622892fef8"
     },
     {
       "Tanggal": "2026-12-07",
@@ -1122,7 +174,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "193a62a44937d9f5f2b78126"
+      "ID Sumber": "f087ca2b8ff5af6d1522fec4"
     },
     {
       "Tanggal": "2026-12-07",
@@ -1147,7 +199,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "3ff4ce37b866270138145fa4"
+      "ID Sumber": "332c41bfb59b43b5e6cb36ca"
     },
     {
       "Tanggal": "2026-12-07",
@@ -1172,7 +224,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "409a957242c22e51984a2897"
+      "ID Sumber": "8eb69295ca5573eb7a0ec63d"
     },
     {
       "Tanggal": "2026-12-07",
@@ -1196,7 +248,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "ccdc2e9d77aa4f3c76af8d56"
+      "ID Sumber": "13a2b8648e421decbe7147a3"
     },
     {
       "Tanggal": "2026-12-07",
@@ -1689,7 +741,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "0415de38b84c3468e3b9ad8c"
+      "ID Sumber": "df779c6c55d6d8557f98dce9"
     },
     {
       "Tanggal": "2026-12-08",
@@ -1712,7 +764,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "9f3f04d6bdfd062fca67d245"
+      "ID Sumber": "89fa83dfe3db592252701f63"
     },
     {
       "Tanggal": "2026-12-08",
@@ -1737,7 +789,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "cb44694d9909b77da6624eae"
+      "ID Sumber": "579cae06e84630ca64c0f741"
     },
     {
       "Tanggal": "2026-12-08",
@@ -1761,7 +813,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "567619d3c9b80f66bf5398c0"
+      "ID Sumber": "b1c71b7ffafdd361f0adbc75"
     },
     {
       "Tanggal": "2026-12-08",
@@ -1786,7 +838,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "eedf89189b8b836c183155b1"
+      "ID Sumber": "8bab456859136412f92dad05"
     },
     {
       "Tanggal": "2026-12-08",
@@ -1811,7 +863,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "2c3d358cd7af40676abb19c2"
+      "ID Sumber": "65300c39007f77c0af377fab"
     },
     {
       "Tanggal": "2026-12-08",
@@ -1835,7 +887,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "c20989254fe253bf9b7132ad"
+      "ID Sumber": "4868a6da236d2c2b0a502da2"
     },
     {
       "Tanggal": "2026-12-08",
@@ -2159,32 +1211,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "8301cc9fc076b1c17cfe1b5e"
-    },
-    {
-      "Tanggal": "2026-12-09",
-      "Waktu Mulai": "",
-      "Waktu Selesai": "",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Pekerjaan Mesin",
-      "Mesin": "FS 3",
-      "Sub Mesin": "FORMING",
-      "Detail Pekerjaan": "Pabrikasi Support Stick Level Vat NEW MODEL seperti FS2",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Imanuel (Magang) Sugeng Azhar (Magang)",
-      "Personil List": [
-        "Imanuel (Magang)",
-        "Sugeng",
-        "Azhar (Magang)"
-      ],
-      "Status": "Done",
-      "Sumber Data": "Job PMP",
-      "ID Sumber": "c42dd694b6779a4d09bcf904"
+      "ID Sumber": "06946206e0534df532577fb2"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2209,7 +1236,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "1e563cd6b1c5230f34543971"
+      "ID Sumber": "fa2311488d6f0bae9b7dba33"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2233,7 +1260,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "2364cc3ee4737fbd4e730398"
+      "ID Sumber": "bc6f7d3e19dc25143b7cbb76"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2257,7 +1284,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "0a0b729472df852322f90527"
+      "ID Sumber": "323f491f49d6a594b3f496bc"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2281,7 +1308,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "2aff8054a62552519f2acaa6"
+      "ID Sumber": "cc3834580ea390fca0843861"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2305,7 +1332,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "29fe73349388ef6214a52d90"
+      "ID Sumber": "a568bc8915cc56603b741161"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2329,7 +1356,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "cac8c1ed70c49fc974460b35"
+      "ID Sumber": "e8e1d9cbec2cce8a16299825"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2354,7 +1381,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "02de5fc78557c52daf0b831e"
+      "ID Sumber": "1d4884bc19965f01178f0f91"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2379,7 +1406,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "07553e4b5f4ee8a54f359cb0"
+      "ID Sumber": "715b9fc1c2a3560ae2b9446f"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2404,7 +1431,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "08ea9f10f13ca93ebcc6cfd0"
+      "ID Sumber": "56cb39b520ef1b572bd99fd7"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2428,7 +1455,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "702933346f1fd69a9701887e"
+      "ID Sumber": "f068bf7637bf17cf3082c607"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2458,7 +1485,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "5ce4d0ec062b1d5bbeab9642"
+      "ID Sumber": "f8e39b79cc3cb1c5e25842ea"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2482,7 +1509,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "683f77aa36117a92eb45e956"
+      "ID Sumber": "db5fbff6fecc3ddcfe4f2bf7"
     },
     {
       "Tanggal": "2026-12-09",
@@ -2784,80 +1811,644 @@
       "Status": "",
       "Sumber Data": "AppSheet",
       "ID Sumber": "7faf36921588244bb9a62880"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Pekerjaan Mesin",
+      "Mesin": "FS 8",
+      "Sub Mesin": "FORMING",
+      "Detail Pekerjaan": "Perbaiki koneksi kabel power Output Breaker ke Kontaktor Motor MDR Phase S, Panas",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Imanuel (Magang) Sugeng",
+      "Personil List": [
+        "Imanuel (Magang)",
+        "Sugeng"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "c4b0ad98cadb61603bcf5fa4"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "FS 8",
+      "Sub Mesin": "STACKING",
+      "Detail Pekerjaan": "Ganti Kabel Power Motor RC Lifter 2 Stacking dan Trial",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Fatih Ibrahim",
+      "Personil List": [
+        "Fatih",
+        "Ibrahim"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "48398f873a0cc28087493ffa"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "FS 8",
+      "Sub Mesin": "FORMING",
+      "Detail Pekerjaan": "Cek dan Troubleshooting Motor OSC FELT 1, mati, ganti jika rusak",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Faizun Ilham",
+      "Personil List": [
+        "Faizun",
+        "Ilham"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "8b4412b9d56aeb60ea09319f"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Pekerjaan Mesin",
+      "Mesin": "FS 8",
+      "Sub Mesin": "FORMING",
+      "Detail Pekerjaan": "Lengkapi tutup pengaman motor Area Forming, Mixer dan Preparation",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Faizun Ilham",
+      "Personil List": [
+        "Faizun",
+        "Ilham"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "49745a9e1da3e42fac3ef77d"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perawatan Berkala",
+      "Mesin": "FS 8",
+      "Sub Mesin": "MIXER",
+      "Detail Pekerjaan": "Cek dan kencangkan baut\" support, stator, cyclo, sprocket dan tambah oli Motor Agitator Citerna 1",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Fatih Ibrahim",
+      "Personil List": [
+        "Fatih",
+        "Ibrahim"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "333802bb50e63f8ada43ed3c"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "FS 8",
+      "Sub Mesin": "FORMING",
+      "Detail Pekerjaan": "Ganti motor VAT AGT 4 (5 HP / R 8 F 612), centerkan dan Trial",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Imanuel (Magang) Sugeng",
+      "Personil List": [
+        "Imanuel (Magang)",
+        "Sugeng"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "eca15f8ed52cd7f232a0590c"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perawatan Berkala",
+      "Mesin": "FS 8",
+      "Sub Mesin": "MIXER",
+      "Detail Pekerjaan": "Cek dan perbaiki Exhaust Fan MCC Mixer, mati",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Fajar Azhar (Magang) Yunus",
+      "Personil List": [
+        "Fajar",
+        "Azhar (Magang)",
+        "Yunus"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "15479ccd7b638a75cd46e478"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perawatan Berkala",
+      "Mesin": "FS 8",
+      "Sub Mesin": "FORMING",
+      "Detail Pekerjaan": "Cek dan perbaiki koneksi power kabel motor Slick Pump di terminal MCC, Megger dan kencangkan",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Fajar Yunus Azhar (Magang)",
+      "Personil List": [
+        "Fajar",
+        "Yunus",
+        "Azhar (Magang)"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "9fcbf3dd040e4d67777c22d1"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "FS 8",
+      "Sub Mesin": "PREPARATION",
+      "Detail Pekerjaan": "Ganti Motor SCREW CEMENT 2 (3 HP / R 17 F 612) & Trial",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Adib Reyhan Mastur (Magang)",
+      "Personil List": [
+        "Adib",
+        "Reyhan",
+        "Mastur (Magang)"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "994290940f126c935ecc24ad"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Pekerjaan Mesin",
+      "Mesin": "FS 8",
+      "Sub Mesin": "DESTACKING",
+      "Detail Pekerjaan": "Potong Rantai Sprocket Motor Roll Brush Timur, kendor dan adjust",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Ferdy (Magang) Ulum Abdul",
+      "Personil List": [
+        "Ferdy (Magang)",
+        "Ulum",
+        "Abdul"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "465d05d125c47a40a0838844"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "FS 8",
+      "Sub Mesin": "STACKING",
+      "Detail Pekerjaan": "Kencangkan rantai Sprocket Motor RC PRODUCT OUT Stacking (ganti jika sudah melar)",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Adib Reyhan Mastur (Magang)",
+      "Personil List": [
+        "Adib",
+        "Reyhan",
+        "Mastur (Magang)"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "b033315b63032d045bacde0a"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "FS 8",
+      "Sub Mesin": "STACKING",
+      "Detail Pekerjaan": "Ganti Motor RC PALLET IN STACKING (5 HP / R 59 F 614)",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Adib Reyhan Mastur (Magang)",
+      "Personil List": [
+        "Adib",
+        "Reyhan",
+        "Mastur (Magang)"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "8e406cabf193cac2e454e821"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "FS 8",
+      "Sub Mesin": "DESTACKING",
+      "Detail Pekerjaan": "Ganti Motor CARRIAGE DM (10 HP / R 87 F 619) & Trial",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Ferdy (Magang) Ulum Abdul",
+      "Personil List": [
+        "Ferdy (Magang)",
+        "Ulum",
+        "Abdul"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "af8f9c50b7a312eee7a15853"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "",
+      "Waktu Selesai": "",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "FS 8",
+      "Sub Mesin": "DESTACKING",
+      "Detail Pekerjaan": "Ganti Motor RC TRANSBORDER (5 HP / R 59 F 614) & Trial",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Ferdy (Magang) Ulum Abdul",
+      "Personil List": [
+        "Ferdy (Magang)",
+        "Ulum",
+        "Abdul"
+      ],
+      "Status": "Done",
+      "Sumber Data": "Job PMP",
+      "ID Sumber": "60c2ede9313347a9827cecb6"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "08:00",
+      "Waktu Selesai": "09:00",
+      "Durasi (menit)": 60.0,
+      "Jenis Pekerjaan": "Perawatan Berkala",
+      "Mesin": "UTILITY",
+      "Sub Mesin": "GENSET",
+      "Detail Pekerjaan": "Pembersihan filter udara,cek level oli,cek accu pembersihan area genset dan tryal genset",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Muhammad Zuhri",
+      "Personil List": [
+        "Muhammad Zuhri"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "6c31a41e3bea695d821656f7"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "08:15",
+      "Waktu Selesai": "11:50",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perawatan Berkala",
+      "Mesin": "UTILITY",
+      "Sub Mesin": "KENDARAAN OPERASIONAL",
+      "Detail Pekerjaan": "Cek piringan cakra depan",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Ronni Setiawan",
+      "Personil List": [
+        "Ronni Setiawan"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "09bae7e763b3069a650fb99f"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "08:30",
+      "Waktu Selesai": "13:30",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "UTILITY",
+      "Sub Mesin": "KENDARAAN OPERASIONAL",
+      "Detail Pekerjaan": "Perbaikan wiper tidak bisa bergerak, dan cek oli mesin, air radiator, oli rem, oli power stering",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Ronni Setiawan",
+      "Personil List": [
+        "Ronni Setiawan"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "f978a36f959755b3371d6236"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "08:30",
+      "Waktu Selesai": "15:30",
+      "Durasi (menit)": null,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "UTILITY",
+      "Sub Mesin": "KENDARAAN OPERASIONAL",
+      "Detail Pekerjaan": "Servise 5000 ganti oli mesin dan filter oli, bersihkan filter udara cek rem",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Ronni Setiawan",
+      "Personil List": [
+        "Ronni Setiawan"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "d9a40b950f7aaad524370be1"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "09:00",
+      "Waktu Selesai": "00:00",
+      "Durasi (menit)": 130.0,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "UTILITY",
+      "Sub Mesin": "KOMPRESSOR",
+      "Detail Pekerjaan": "Servis kompresor hm 2000,ganti oli, filter udara, filter oli dan pembersihan cooler.",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Muhammad Zuhri",
+      "Personil List": [
+        "Muhammad Zuhri"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "827ef7f0c2ddb9635393745c"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "13:00",
+      "Waktu Selesai": "13:30",
+      "Durasi (menit)": 30.0,
+      "Jenis Pekerjaan": "Perawatan Berkala",
+      "Mesin": "UTILITY",
+      "Sub Mesin": "GENSET",
+      "Detail Pekerjaan": "Perawatan genset, pembersihan filter udara,cek level oli cek level air radiator pembersihan area genset dan tryal genset",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Muhammad Zuhri",
+      "Personil List": [
+        "Muhammad Zuhri"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "629d44b90692b778c7dea8c9"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "13:30",
+      "Waktu Selesai": "14:00",
+      "Durasi (menit)": 30.0,
+      "Jenis Pekerjaan": "Perawatan Berkala",
+      "Mesin": "UTILITY",
+      "Sub Mesin": "GENSET",
+      "Detail Pekerjaan": "Perawatan genset, pembersihan filter udara,cek level oli, cek level air radiator pembersihan area genset dan tryal genset",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Muhammad Zuhri",
+      "Personil List": [
+        "Muhammad Zuhri"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "726f017e2fb071f88818e0b4"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "14:00",
+      "Waktu Selesai": "14:30",
+      "Durasi (menit)": 30.0,
+      "Jenis Pekerjaan": "Perawatan Berkala",
+      "Mesin": "UTILITY",
+      "Sub Mesin": "GENSET",
+      "Detail Pekerjaan": "Perawatan genset, pembersihan filter udara, cek level oli, cek level air radiator pembersihan area genset dan tryal genset",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Muhammad Zuhri",
+      "Personil List": [
+        "Muhammad Zuhri"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "493839654567168ccf6ef20e"
+    },
+    {
+      "Tanggal": "2026-12-10",
+      "Waktu Mulai": "14:30",
+      "Waktu Selesai": "15:00",
+      "Durasi (menit)": 30.0,
+      "Jenis Pekerjaan": "Perawatan Berkala",
+      "Mesin": "UTILITY",
+      "Sub Mesin": "GENSET",
+      "Detail Pekerjaan": "Perawatan genset, pembersihan filter udara, cek level oli, cek level air radiator pembersihan area genset dan tryal genset",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Muhammad Zuhri",
+      "Personil List": [
+        "Muhammad Zuhri"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "28f127fe84fe99d98e7e4f5f"
     }
   ],
   "summary_personnel": [
     {
-      "Personil": "Agus Susilo",
-      "Jumlah Pekerjaan": 15,
-      "Perawatan": 8,
-      "Perbaikan": 7,
-      "Mesin Ditangani": [
-        "UTILITY"
-      ]
-    },
-    {
-      "Personil": "Ahmad Mundir",
-      "Jumlah Pekerjaan": 12,
-      "Perawatan": 7,
-      "Perbaikan": 5,
-      "Mesin Ditangani": [
-        "UTILITY"
-      ]
-    },
-    {
-      "Personil": "Aris Uswantoro",
-      "Jumlah Pekerjaan": 8,
-      "Perawatan": 6,
-      "Perbaikan": 2,
-      "Mesin Ditangani": [
-        "UTILITY"
-      ]
-    },
-    {
       "Personil": "Mastur (Magang)",
-      "Jumlah Pekerjaan": 8,
+      "Jumlah Pekerjaan": 11,
       "Perawatan": 2,
-      "Perbaikan": 6,
+      "Perbaikan": 9,
       "Mesin Ditangani": [
         "FS 1",
         "FS 3",
-        "FS 5"
+        "FS 5",
+        "FS 8"
       ]
     },
     {
       "Personil": "Adib",
-      "Jumlah Pekerjaan": 7,
+      "Jumlah Pekerjaan": 10,
       "Perawatan": 2,
-      "Perbaikan": 5,
+      "Perbaikan": 8,
       "Mesin Ditangani": [
         "FS 1",
         "FS 3",
-        "FS 5"
+        "FS 5",
+        "FS 8"
+      ]
+    },
+    {
+      "Personil": "Reyhan",
+      "Jumlah Pekerjaan": 10,
+      "Perawatan": 2,
+      "Perbaikan": 8,
+      "Mesin Ditangani": [
+        "FS 1",
+        "FS 3",
+        "FS 5",
+        "FS 8"
       ]
     },
     {
       "Personil": "Fatih",
-      "Jumlah Pekerjaan": 7,
-      "Perawatan": 2,
-      "Perbaikan": 5,
+      "Jumlah Pekerjaan": 9,
+      "Perawatan": 3,
+      "Perbaikan": 6,
       "Mesin Ditangani": [
         "FS 1",
         "FS 3",
         "FS 5",
-        "FS 7"
+        "FS 7",
+        "FS 8"
       ]
     },
     {
       "Personil": "Ibrahim",
-      "Jumlah Pekerjaan": 7,
-      "Perawatan": 2,
+      "Jumlah Pekerjaan": 9,
+      "Perawatan": 3,
+      "Perbaikan": 6,
+      "Mesin Ditangani": [
+        "FS 1",
+        "FS 3",
+        "FS 5",
+        "FS 7",
+        "FS 8"
+      ]
+    },
+    {
+      "Personil": "Fajar",
+      "Jumlah Pekerjaan": 8,
+      "Perawatan": 3,
       "Perbaikan": 5,
       "Mesin Ditangani": [
         "FS 1",
         "FS 3",
         "FS 5",
-        "FS 7"
+        "FS 8"
+      ]
+    },
+    {
+      "Personil": "Yunus",
+      "Jumlah Pekerjaan": 8,
+      "Perawatan": 3,
+      "Perbaikan": 5,
+      "Mesin Ditangani": [
+        "FS 1",
+        "FS 3",
+        "FS 5",
+        "FS 8"
       ]
     },
     {
@@ -2873,25 +2464,36 @@
       ]
     },
     {
-      "Personil": "Reyhan",
-      "Jumlah Pekerjaan": 7,
-      "Perawatan": 2,
-      "Perbaikan": 5,
+      "Personil": "Ahmad Mundir",
+      "Jumlah Pekerjaan": 6,
+      "Perawatan": 3,
+      "Perbaikan": 3,
       "Mesin Ditangani": [
-        "FS 1",
-        "FS 3",
-        "FS 5"
+        "UTILITY"
       ]
     },
     {
-      "Personil": "Fajar",
+      "Personil": "Azhar (Magang)",
       "Jumlah Pekerjaan": 6,
-      "Perawatan": 1,
-      "Perbaikan": 5,
+      "Perawatan": 4,
+      "Perbaikan": 2,
       "Mesin Ditangani": [
         "FS 1",
         "FS 3",
-        "FS 5"
+        "FS 7",
+        "FS 8"
+      ]
+    },
+    {
+      "Personil": "Imanuel (Magang)",
+      "Jumlah Pekerjaan": 6,
+      "Perawatan": 3,
+      "Perbaikan": 3,
+      "Mesin Ditangani": [
+        "FS 1",
+        "FS 3",
+        "FS 7",
+        "FS 8"
       ]
     },
     {
@@ -2904,24 +2506,44 @@
       ]
     },
     {
-      "Personil": "Samuel",
+      "Personil": "Muhammad Zuhri",
       "Jumlah Pekerjaan": 6,
-      "Perawatan": 2,
-      "Perbaikan": 4,
+      "Perawatan": 5,
+      "Perbaikan": 1,
       "Mesin Ditangani": [
-        "FS 6",
-        "FS 7"
+        "UTILITY"
       ]
     },
     {
-      "Personil": "Yunus",
+      "Personil": "Sugeng",
       "Jumlah Pekerjaan": 6,
-      "Perawatan": 1,
-      "Perbaikan": 5,
+      "Perawatan": 3,
+      "Perbaikan": 3,
       "Mesin Ditangani": [
         "FS 1",
         "FS 3",
-        "FS 5"
+        "FS 7",
+        "FS 8"
+      ]
+    },
+    {
+      "Personil": "Abdul",
+      "Jumlah Pekerjaan": 5,
+      "Perawatan": 1,
+      "Perbaikan": 4,
+      "Mesin Ditangani": [
+        "FS 3",
+        "FS 5",
+        "FS 8"
+      ]
+    },
+    {
+      "Personil": "Agus Susilo",
+      "Jumlah Pekerjaan": 5,
+      "Perawatan": 2,
+      "Perbaikan": 3,
+      "Mesin Ditangani": [
+        "UTILITY"
       ]
     },
     {
@@ -2937,34 +2559,38 @@
       ]
     },
     {
-      "Personil": "Azhar (Magang)",
+      "Personil": "Faizun",
       "Jumlah Pekerjaan": 5,
-      "Perawatan": 3,
-      "Perbaikan": 2,
+      "Perawatan": 2,
+      "Perbaikan": 3,
       "Mesin Ditangani": [
-        "FS 1",
         "FS 3",
-        "FS 7"
+        "FS 5",
+        "FS 7",
+        "FS 8"
       ]
     },
     {
-      "Personil": "Dwi Wahyu Mustofa",
+      "Personil": "Ferdy (Magang)",
       "Jumlah Pekerjaan": 5,
-      "Perawatan": 5,
-      "Perbaikan": 0,
+      "Perawatan": 1,
+      "Perbaikan": 4,
       "Mesin Ditangani": [
-        "UTILITY"
+        "FS 3",
+        "FS 5",
+        "FS 8"
       ]
     },
     {
-      "Personil": "Imanuel (Magang)",
+      "Personil": "Ilham",
       "Jumlah Pekerjaan": 5,
-      "Perawatan": 3,
-      "Perbaikan": 2,
+      "Perawatan": 2,
+      "Perbaikan": 3,
       "Mesin Ditangani": [
-        "FS 1",
         "FS 3",
-        "FS 7"
+        "FS 5",
+        "FS 7",
+        "FS 8"
       ]
     },
     {
@@ -2980,14 +2606,23 @@
       ]
     },
     {
-      "Personil": "Sugeng",
+      "Personil": "Ronni Setiawan",
       "Jumlah Pekerjaan": 5,
       "Perawatan": 3,
       "Perbaikan": 2,
       "Mesin Ditangani": [
-        "FS 1",
+        "UTILITY"
+      ]
+    },
+    {
+      "Personil": "Ulum",
+      "Jumlah Pekerjaan": 5,
+      "Perawatan": 1,
+      "Perbaikan": 4,
+      "Mesin Ditangani": [
         "FS 3",
-        "FS 7"
+        "FS 5",
+        "FS 8"
       ]
     },
     {
@@ -2999,6 +2634,24 @@
         "BALLMILL 15T",
         "FS 5",
         "FS 8"
+      ]
+    },
+    {
+      "Personil": "Aris Uswantoro",
+      "Jumlah Pekerjaan": 4,
+      "Perawatan": 4,
+      "Perbaikan": 0,
+      "Mesin Ditangani": [
+        "UTILITY"
+      ]
+    },
+    {
+      "Personil": "Dwi Wahyu Mustofa",
+      "Jumlah Pekerjaan": 4,
+      "Perawatan": 4,
+      "Perbaikan": 0,
+      "Mesin Ditangani": [
+        "UTILITY"
       ]
     },
     {
@@ -3014,67 +2667,6 @@
       ]
     },
     {
-      "Personil": "Muhammad Nabil",
-      "Jumlah Pekerjaan": 4,
-      "Perawatan": 0,
-      "Perbaikan": 4,
-      "Mesin Ditangani": [
-        "UTILITY"
-      ]
-    },
-    {
-      "Personil": "Ronni Setiawan",
-      "Jumlah Pekerjaan": 4,
-      "Perawatan": 4,
-      "Perbaikan": 0,
-      "Mesin Ditangani": [
-        "UTILITY"
-      ]
-    },
-    {
-      "Personil": "Achmad Wachid",
-      "Jumlah Pekerjaan": 3,
-      "Perawatan": 0,
-      "Perbaikan": 3,
-      "Mesin Ditangani": [
-        "DRYER FC",
-        "FS 6",
-        "FS 7"
-      ]
-    },
-    {
-      "Personil": "Defit",
-      "Jumlah Pekerjaan": 3,
-      "Perawatan": 2,
-      "Perbaikan": 1,
-      "Mesin Ditangani": [
-        "BALLMILL 5T",
-        "FS 1",
-        "FS 3"
-      ]
-    },
-    {
-      "Personil": "Faizun",
-      "Jumlah Pekerjaan": 3,
-      "Perawatan": 1,
-      "Perbaikan": 2,
-      "Mesin Ditangani": [
-        "FS 3",
-        "FS 5",
-        "FS 7"
-      ]
-    },
-    {
-      "Personil": "Gunarko",
-      "Jumlah Pekerjaan": 3,
-      "Perawatan": 0,
-      "Perbaikan": 3,
-      "Mesin Ditangani": [
-        "ERMILL TIMUR",
-        "FS 5"
-      ]
-    },
-    {
       "Personil": "Ibnu",
       "Jumlah Pekerjaan": 3,
       "Perawatan": 1,
@@ -3085,63 +2677,12 @@
       ]
     },
     {
-      "Personil": "Ilham",
-      "Jumlah Pekerjaan": 3,
-      "Perawatan": 1,
-      "Perbaikan": 2,
-      "Mesin Ditangani": [
-        "FS 3",
-        "FS 5",
-        "FS 7"
-      ]
-    },
-    {
-      "Personil": "Abdul",
-      "Jumlah Pekerjaan": 2,
-      "Perawatan": 0,
-      "Perbaikan": 2,
-      "Mesin Ditangani": [
-        "FS 3",
-        "FS 5"
-      ]
-    },
-    {
-      "Personil": "Edy Santoso",
-      "Jumlah Pekerjaan": 2,
-      "Perawatan": 1,
-      "Perbaikan": 1,
-      "Mesin Ditangani": [
-        "FS 3",
-        "FS 7"
-      ]
-    },
-    {
-      "Personil": "Ferdy (Magang)",
-      "Jumlah Pekerjaan": 2,
-      "Perawatan": 0,
-      "Perbaikan": 2,
-      "Mesin Ditangani": [
-        "FS 3",
-        "FS 5"
-      ]
-    },
-    {
       "Personil": "Hery",
       "Jumlah Pekerjaan": 2,
       "Perawatan": 1,
       "Perbaikan": 1,
       "Mesin Ditangani": [
         "FS 7"
-      ]
-    },
-    {
-      "Personil": "Ulum",
-      "Jumlah Pekerjaan": 2,
-      "Perawatan": 0,
-      "Perbaikan": 2,
-      "Mesin Ditangani": [
-        "FS 3",
-        "FS 5"
       ]
     },
     {
@@ -3172,30 +2713,12 @@
       ]
     },
     {
-      "Personil": "Diky Sofyansyah Taufik",
-      "Jumlah Pekerjaan": 1,
-      "Perawatan": 0,
-      "Perbaikan": 1,
-      "Mesin Ditangani": [
-        "FS 7"
-      ]
-    },
-    {
       "Personil": "Maulana Afif Afrizal",
       "Jumlah Pekerjaan": 1,
       "Perawatan": 1,
       "Perbaikan": 0,
       "Mesin Ditangani": [
         "FS 1"
-      ]
-    },
-    {
-      "Personil": "Sugiarto",
-      "Jumlah Pekerjaan": 1,
-      "Perawatan": 1,
-      "Perbaikan": 0,
-      "Mesin Ditangani": [
-        "UTILITY"
       ]
     },
     {
@@ -3211,47 +2734,22 @@
   "summary_machines": [
     {
       "Mesin": "UTILITY",
-      "Jumlah Pekerjaan": 49,
-      "Perawatan": 30,
-      "Perbaikan": 19,
+      "Jumlah Pekerjaan": 33,
+      "Perawatan": 21,
+      "Perbaikan": 12,
       "Sub Mesin": [
         "FORKLIFT",
+        "GENSET",
         "KENDARAAN OPERASIONAL",
+        "KOMPRESSOR",
         "WHEEL LOADER"
       ],
-      "Belum Diisi PIC": 49
+      "Belum Diisi PIC": 33
     },
     {
-      "Mesin": "FS 1",
+      "Mesin": "FS 8",
       "Jumlah Pekerjaan": 16,
-      "Perawatan": 8,
-      "Perbaikan": 8,
-      "Sub Mesin": [
-        "DESTACKING MACHINE",
-        "FORMING",
-        "FORMING MACHINE",
-        "MIXER",
-        "STACKING"
-      ],
-      "Belum Diisi PIC": 16
-    },
-    {
-      "Mesin": "FS 3",
-      "Jumlah Pekerjaan": 14,
       "Perawatan": 6,
-      "Perbaikan": 8,
-      "Sub Mesin": [
-        "DESTACKING MACHINE ATC",
-        "FORMING",
-        "MIXER",
-        "STACKING MACHINE"
-      ],
-      "Belum Diisi PIC": 14
-    },
-    {
-      "Mesin": "FS 5",
-      "Jumlah Pekerjaan": 14,
-      "Perawatan": 4,
       "Perbaikan": 10,
       "Sub Mesin": [
         "DESTACKING",
@@ -3262,34 +2760,62 @@
         "STACKING",
         "STACKING MACHINE"
       ],
-      "Belum Diisi PIC": 14
+      "Belum Diisi PIC": 16
     },
     {
-      "Mesin": "FS 6",
-      "Jumlah Pekerjaan": 7,
-      "Perawatan": 2,
-      "Perbaikan": 5,
+      "Mesin": "FS 1",
+      "Jumlah Pekerjaan": 15,
+      "Perawatan": 8,
+      "Perbaikan": 7,
+      "Sub Mesin": [
+        "DESTACKING MACHINE",
+        "FORMING",
+        "FORMING MACHINE",
+        "MIXER",
+        "STACKING"
+      ],
+      "Belum Diisi PIC": 15
+    },
+    {
+      "Mesin": "FS 5",
+      "Jumlah Pekerjaan": 12,
+      "Perawatan": 4,
+      "Perbaikan": 8,
+      "Sub Mesin": [
+        "DESTACKING",
+        "FORMING",
+        "FORMING MACHINE",
+        "MIXER",
+        "PREPARATION",
+        "STACKING"
+      ],
+      "Belum Diisi PIC": 12
+    },
+    {
+      "Mesin": "FS 3",
+      "Jumlah Pekerjaan": 11,
+      "Perawatan": 3,
+      "Perbaikan": 8,
       "Sub Mesin": [
         "DESTACKING MACHINE ATC",
-        "FORMING MACHINE",
+        "FORMING",
         "MIXER",
         "STACKING MACHINE"
       ],
-      "Belum Diisi PIC": 7
+      "Belum Diisi PIC": 11
     },
     {
       "Mesin": "FS 7",
-      "Jumlah Pekerjaan": 7,
+      "Jumlah Pekerjaan": 4,
       "Perawatan": 2,
-      "Perbaikan": 5,
+      "Perbaikan": 2,
       "Sub Mesin": [
         "DESTACKING",
         "DESTACKING MACHINE",
         "DESTACKING MACHINE ATC",
-        "MIXER",
         "STACKING"
       ],
-      "Belum Diisi PIC": 7
+      "Belum Diisi PIC": 4
     },
     {
       "Mesin": "FS 2",
@@ -3303,28 +2829,18 @@
       "Belum Diisi PIC": 3
     },
     {
-      "Mesin": "FS 8",
+      "Mesin": "FS 6",
       "Jumlah Pekerjaan": 2,
       "Perawatan": 0,
       "Perbaikan": 2,
       "Sub Mesin": [
-        "FORMING MACHINE",
-        "STACKING MACHINE"
+        "DESTACKING MACHINE ATC",
+        "FORMING MACHINE"
       ],
       "Belum Diisi PIC": 2
     },
     {
       "Mesin": "BALLMILL 15T",
-      "Jumlah Pekerjaan": 1,
-      "Perawatan": 1,
-      "Perbaikan": 0,
-      "Sub Mesin": [
-        "LAINNYA"
-      ],
-      "Belum Diisi PIC": 1
-    },
-    {
-      "Mesin": "BALLMILL 5T",
       "Jumlah Pekerjaan": 1,
       "Perawatan": 1,
       "Perbaikan": 0,
@@ -3345,26 +2861,6 @@
     },
     {
       "Mesin": "CELLULOSE",
-      "Jumlah Pekerjaan": 1,
-      "Perawatan": 0,
-      "Perbaikan": 1,
-      "Sub Mesin": [
-        "LAINNYA"
-      ],
-      "Belum Diisi PIC": 1
-    },
-    {
-      "Mesin": "DRYER FC",
-      "Jumlah Pekerjaan": 1,
-      "Perawatan": 0,
-      "Perbaikan": 1,
-      "Sub Mesin": [
-        "DUST COLLECTOR"
-      ],
-      "Belum Diisi PIC": 1
-    },
-    {
-      "Mesin": "ERMILL TIMUR",
       "Jumlah Pekerjaan": 1,
       "Perawatan": 0,
       "Perbaikan": 1,
