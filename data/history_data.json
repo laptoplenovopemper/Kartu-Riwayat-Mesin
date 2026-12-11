@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-11 05:06:29 WIB",
+    "generated_at": "2026-12-11 21:00:48 WIB",
     "date_from": "2026-12-08",
     "date_to": "2026-12-11",
-    "total_records": 109
+    "total_records": 108
   },
   "records": [
     {
@@ -238,7 +238,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "b2a5a76a9b5587437820e58a"
+      "ID Sumber": "ae81d79a5d92b51894390379"
     },
     {
       "Tanggal": "2026-12-08",
@@ -261,7 +261,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "88cf7e3510d8e3a429d1620b"
+      "ID Sumber": "ce44ad4cd0f512921fb6c73a"
     },
     {
       "Tanggal": "2026-12-08",
@@ -286,7 +286,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "c3a4634aeca2d260a83ac011"
+      "ID Sumber": "bb4b2c4d388445c4b4f84637"
     },
     {
       "Tanggal": "2026-12-08",
@@ -310,7 +310,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "84d3a7ca1ae8149821e2d926"
+      "ID Sumber": "bc6eb415f2e99b6e078d29f6"
     },
     {
       "Tanggal": "2026-12-08",
@@ -335,7 +335,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "364d365761b0e0f5631e3c0c"
+      "ID Sumber": "eca3d9b96414166b5f20884e"
     },
     {
       "Tanggal": "2026-12-08",
@@ -360,31 +360,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "180f1379c01ef2928054ecc8"
-    },
-    {
-      "Tanggal": "2026-12-08",
-      "Waktu Mulai": "",
-      "Waktu Selesai": "",
-      "Durasi (menit)": null,
-      "Jenis Pekerjaan": "Perbaikan",
-      "Mesin": "FS 3",
-      "Sub Mesin": "FORMING",
-      "Detail Pekerjaan": "Perbaiki / ganti koneksi kabel power Output Breaker ke Kontaktor Utama Motor Slick Pump Phase S dan T, panas. Trial",
-      "Gejala / Temuan": "",
-      "Analisa Kerusakan": "",
-      "Penyebab / Root Cause": "",
-      "Tindakan Perbaikan": "",
-      "Saran Pemeriksaan": "",
-      "Status Pengisian PIC": "Menunggu Jawaban PIC",
-      "Personil": "Fajar Yunus",
-      "Personil List": [
-        "Fajar",
-        "Yunus"
-      ],
-      "Status": "Done",
-      "Sumber Data": "Job PMP",
-      "ID Sumber": "8b0f9af5bf97bedd31d474f2"
+      "ID Sumber": "b546367789b9da3df387e886"
     },
     {
       "Tanggal": "2026-12-08",
@@ -708,7 +684,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "7761de46cb15fe079bc6dbee"
+      "ID Sumber": "424d4cb44ada072005d77335"
     },
     {
       "Tanggal": "2026-12-09",
@@ -733,7 +709,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "a77533adb9b98ae77ca9f118"
+      "ID Sumber": "1812b5b608d0c8963fdd578e"
     },
     {
       "Tanggal": "2026-12-09",
@@ -757,7 +733,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "da0e4549ec25aaac47cdd176"
+      "ID Sumber": "09367d481da9ed4ba23a83eb"
     },
     {
       "Tanggal": "2026-12-09",
@@ -781,7 +757,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "4dce86a9f8037f65f06c68fc"
+      "ID Sumber": "1fa52d5993c5b634837d7a4e"
     },
     {
       "Tanggal": "2026-12-09",
@@ -805,7 +781,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "9994df9f562c30aa141eb89e"
+      "ID Sumber": "870bc2168816f2eabfad3c63"
     },
     {
       "Tanggal": "2026-12-09",
@@ -829,7 +805,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "7f5ea5119fe385675fe8dd05"
+      "ID Sumber": "1052b30416068ec3cb76b9ee"
     },
     {
       "Tanggal": "2026-12-09",
@@ -853,7 +829,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "eab260e7fc1b9bb44871eeae"
+      "ID Sumber": "c5d7f61bc8d59d1fbc75cc6c"
     },
     {
       "Tanggal": "2026-12-09",
@@ -878,7 +854,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "fcfcb5d81493b9afc4d824e2"
+      "ID Sumber": "28d55da19c7ea6739ec8ae47"
     },
     {
       "Tanggal": "2026-12-09",
@@ -903,7 +879,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "793f6fc30240d80e8588c804"
+      "ID Sumber": "fad6e47b947891d3cc2dae1a"
     },
     {
       "Tanggal": "2026-12-09",
@@ -928,7 +904,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "c64580f625fc9d2acb2de615"
+      "ID Sumber": "18fc65bc45416edbd5c1daac"
     },
     {
       "Tanggal": "2026-12-09",
@@ -952,7 +928,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "fe0d91900de5d21132f6a709"
+      "ID Sumber": "b5e49c5df1fc041329c9ec12"
     },
     {
       "Tanggal": "2026-12-09",
@@ -982,7 +958,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "e997720c9b97c1cd7fe3f8d0"
+      "ID Sumber": "54e3f8dfa3f3f3fe334f79f9"
     },
     {
       "Tanggal": "2026-12-09",
@@ -1006,7 +982,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "0b450f7afc30dedc265d75f5"
+      "ID Sumber": "08652dfe250def73ea1fc1f3"
     },
     {
       "Tanggal": "2026-12-09",
@@ -1331,7 +1307,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "f664dc00fbbfb76f4a4a0048"
+      "ID Sumber": "6c6851959279e10e5939ab8e"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1355,7 +1331,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "3ec77da3964353ff1966cbc9"
+      "ID Sumber": "90f3aa650a74cfd9d0c03916"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1379,7 +1355,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "5799d2c388058537e63c5b87"
+      "ID Sumber": "498d95a2b3e536ec73356d7e"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1404,7 +1380,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "1523c5bab00d49a1d78a9f95"
+      "ID Sumber": "8f422084416c3334c332f41d"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1429,7 +1405,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "0e21018fc25d91bd5ea1a684"
+      "ID Sumber": "75cc94543a9d89eda6dc6966"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1454,7 +1430,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "ec4d7b4c98ab63796d8cb002"
+      "ID Sumber": "d5be0ec5f6b8dc7eceb17750"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1479,7 +1455,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "6a5192c45cf0b441b36abedb"
+      "ID Sumber": "4585e0a7503079c30a9f0e01"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1503,7 +1479,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "d0adc1e935f4f8df6e69c4f7"
+      "ID Sumber": "9d6277e1c1bba5bd70b09e6a"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1527,7 +1503,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "78756acc545f1316147bb764"
+      "ID Sumber": "b1e3b7fca66480ab3e7138b4"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1552,7 +1528,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "b70e970f3a12fd2ddbec76e1"
+      "ID Sumber": "ff651ea4fe9cde70c479da92"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1576,7 +1552,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "cb057542dc7c321cf0192425"
+      "ID Sumber": "4adbd07c178b0ed683138594"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1600,7 +1576,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "05717c90d4e2160132a406ee"
+      "ID Sumber": "3664cd0001f69856984f9352"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1625,7 +1601,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "dc991391041cd2f8e4ba16f5"
+      "ID Sumber": "0aac90f9570524aad1fbcb95"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1649,7 +1625,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "4816b9a204c221834c2ec32a"
+      "ID Sumber": "c6ef8423397b16b03b27d199"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1674,7 +1650,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "d402ae762f98b30d76964072"
+      "ID Sumber": "1dc5369a1630315cb4014c45"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1699,7 +1675,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "08769b06ff808159d7ad6c92"
+      "ID Sumber": "119fab827c8a3cc0930452a1"
     },
     {
       "Tanggal": "2026-12-10",
@@ -1723,7 +1699,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "dce46ee27dff3cabc8a0bff3"
+      "ID Sumber": "b8882485357a14e3421b817c"
     },
     {
       "Tanggal": "2026-12-10",
@@ -2210,7 +2186,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "d0eddded7ec610e1a3c808c2"
+      "ID Sumber": "05e00e7a1d9a17d620695ac2"
     },
     {
       "Tanggal": "2026-12-11",
@@ -2303,7 +2279,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "c987bd7e98e9e12a7e06455a"
+      "ID Sumber": "8b429bf082187700a63d64db"
     },
     {
       "Tanggal": "2026-12-11",
@@ -2372,7 +2348,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "5ef2fca4c6ffd5b93c554c92"
+      "ID Sumber": "58000ff641bd39ea45d911b9"
     },
     {
       "Tanggal": "2026-12-11",
@@ -2520,7 +2496,7 @@
       "Jenis Pekerjaan": "Pekerjaan Mesin",
       "Mesin": "FS 8",
       "Sub Mesin": "MIXER",
-      "Detail Pekerjaan": "Lengkapi Label Adress / Komponen SV Stick Level FS8 - FS5",
+      "Detail Pekerjaan": "Lengkapi Label Kabel dan Panel SV Stick Level dan SV Hopper FS2, FS5 & FS8",
       "Gejala / Temuan": "",
       "Analisa Kerusakan": "",
       "Penyebab / Root Cause": "",
@@ -2536,7 +2512,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "698dd3d83c9bdb3bf76c6f13"
+      "ID Sumber": "98ddf4a687959804ac243608"
     },
     {
       "Tanggal": "2026-12-11",
@@ -2560,7 +2536,7 @@
       ],
       "Status": "Done",
       "Sumber Data": "Job PMP",
-      "ID Sumber": "4e16d7be655ec4b4aed8fcf1"
+      "ID Sumber": "3d35b92cbcbfdc181d7da2a3"
     },
     {
       "Tanggal": "2026-12-11",
@@ -2644,17 +2620,6 @@
       ]
     },
     {
-      "Personil": "Fajar",
-      "Jumlah Pekerjaan": 7,
-      "Perawatan": 3,
-      "Perbaikan": 4,
-      "Mesin Ditangani": [
-        "FS 3",
-        "FS 5",
-        "FS 8"
-      ]
-    },
-    {
       "Personil": "Fatih",
       "Jumlah Pekerjaan": 7,
       "Perawatan": 3,
@@ -2691,23 +2656,22 @@
       ]
     },
     {
-      "Personil": "Yunus",
-      "Jumlah Pekerjaan": 7,
-      "Perawatan": 3,
-      "Perbaikan": 4,
-      "Mesin Ditangani": [
-        "FS 3",
-        "FS 5",
-        "FS 8"
-      ]
-    },
-    {
       "Personil": "Ahmad Mundir",
       "Jumlah Pekerjaan": 6,
       "Perawatan": 3,
       "Perbaikan": 3,
       "Mesin Ditangani": [
         "UTILITY"
+      ]
+    },
+    {
+      "Personil": "Fajar",
+      "Jumlah Pekerjaan": 6,
+      "Perawatan": 3,
+      "Perbaikan": 3,
+      "Mesin Ditangani": [
+        "FS 5",
+        "FS 8"
       ]
     },
     {
@@ -2745,6 +2709,16 @@
       "Mesin Ditangani": [
         "FS 3",
         "FS 7",
+        "FS 8"
+      ]
+    },
+    {
+      "Personil": "Yunus",
+      "Jumlah Pekerjaan": 6,
+      "Perawatan": 3,
+      "Perbaikan": 3,
+      "Mesin Ditangani": [
+        "FS 5",
         "FS 8"
       ]
     },
@@ -3041,9 +3015,9 @@
     },
     {
       "Mesin": "FS 3",
-      "Jumlah Pekerjaan": 12,
+      "Jumlah Pekerjaan": 11,
       "Perawatan": 2,
-      "Perbaikan": 10,
+      "Perbaikan": 9,
       "Sub Mesin": [
         "DESTACKING MACHINE",
         "DESTACKING MACHINE ATC",
@@ -3051,7 +3025,7 @@
         "FORMING MACHINE",
         "MIXER"
       ],
-      "Belum Diisi PIC": 12
+      "Belum Diisi PIC": 11
     },
     {
       "Mesin": "FS 7",
