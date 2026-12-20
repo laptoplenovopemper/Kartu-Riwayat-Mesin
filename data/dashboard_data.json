@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-20 10:58:37 WIB",
+    "generated_at": "2026-12-20 18:45:34 WIB",
     "date_from": "2026-12-17",
     "date_to": "2026-12-20",
-    "total_records": 92
+    "total_records": 96
   },
   "records": [
     {
@@ -2179,6 +2179,31 @@
     },
     {
       "Tanggal": "2026-12-20",
+      "Waktu Mulai": "00:00",
+      "Waktu Selesai": "00:00",
+      "Durasi (menit)": 56.0,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "FS 1",
+      "Sub Mesin": "STACKING MACHINE",
+      "Detail Pekerjaan": "- Perbaikan hydraulic lifter 1 stacking",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Nanda Reza Bintang Saputra , Muhammad Arifuddin , Ali Yafi",
+      "Personil List": [
+        "Nanda Reza Bintang Saputra",
+        "Muhammad Arifuddin",
+        "Ali Yafi"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "737e905637090205a4ea2bd4"
+    },
+    {
+      "Tanggal": "2026-12-20",
       "Waktu Mulai": "06:35",
       "Waktu Selesai": "06:50",
       "Durasi (menit)": 15.0,
@@ -2199,6 +2224,52 @@
       "Status": "",
       "Sumber Data": "AppSheet",
       "ID Sumber": "3097225173362cf9fb198ad5"
+    },
+    {
+      "Tanggal": "2026-12-20",
+      "Waktu Mulai": "00:00",
+      "Waktu Selesai": "16:30",
+      "Durasi (menit)": 23.0,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "FS 7",
+      "Sub Mesin": "FORMING MACHINE",
+      "Detail Pekerjaan": "- Perbaikan roll conv afal 4",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Muchammad Wachyudi",
+      "Personil List": [
+        "Muchammad Wachyudi"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "457133d196661341c55cf48a"
+    },
+    {
+      "Tanggal": "2026-12-20",
+      "Waktu Mulai": "16:30",
+      "Waktu Selesai": "17:00",
+      "Durasi (menit)": 30.0,
+      "Jenis Pekerjaan": "Pekerjaan Mesin",
+      "Mesin": "FS 7",
+      "Sub Mesin": "MIXER",
+      "Detail Pekerjaan": "- Tambah rames pompa Final Mixer",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Muchammad Wachyudi",
+      "Personil List": [
+        "Muchammad Wachyudi"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "467243791e17f84d45b8eb95"
     },
     {
       "Tanggal": "2026-12-20",
@@ -2223,14 +2294,38 @@
       "Status": "",
       "Sumber Data": "AppSheet",
       "ID Sumber": "4094fd6eeaa6b457d1ef3094"
+    },
+    {
+      "Tanggal": "2026-12-20",
+      "Waktu Mulai": "16:15",
+      "Waktu Selesai": "16:40",
+      "Durasi (menit)": 25.0,
+      "Jenis Pekerjaan": "Pekerjaan Mesin",
+      "Mesin": "FS 8",
+      "Sub Mesin": "DESTACKING MACHINE",
+      "Detail Pekerjaan": "- Setting section box",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Ichwan Wahyu Utomo , Syahid Iqbal Alfaruqi",
+      "Personil List": [
+        "Ichwan Wahyu Utomo",
+        "Syahid Iqbal Alfaruqi"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "c301dd890aea5fee12ef3259"
     }
   ],
   "summary_personnel": [
     {
       "Personil": "Nanda Reza Bintang Saputra",
-      "Jumlah Pekerjaan": 15,
+      "Jumlah Pekerjaan": 16,
       "Perawatan": 2,
-      "Perbaikan": 13,
+      "Perbaikan": 14,
       "Mesin Ditangani": [
         "FS 1",
         "FS 3",
@@ -2240,8 +2335,8 @@
     },
     {
       "Personil": "Syahid Iqbal Alfaruqi",
-      "Jumlah Pekerjaan": 14,
-      "Perawatan": 2,
+      "Jumlah Pekerjaan": 15,
+      "Perawatan": 3,
       "Perbaikan": 12,
       "Mesin Ditangani": [
         "AAC 1",
@@ -2254,8 +2349,8 @@
     },
     {
       "Personil": "Ichwan Wahyu Utomo",
-      "Jumlah Pekerjaan": 13,
-      "Perawatan": 2,
+      "Jumlah Pekerjaan": 14,
+      "Perawatan": 3,
       "Perbaikan": 11,
       "Mesin Ditangani": [
         "FS 3",
@@ -2290,9 +2385,9 @@
     },
     {
       "Personil": "Muhammad Arifuddin",
-      "Jumlah Pekerjaan": 8,
+      "Jumlah Pekerjaan": 9,
       "Perawatan": 1,
-      "Perbaikan": 7,
+      "Perbaikan": 8,
       "Mesin Ditangani": [
         "FS 1",
         "FS 3",
@@ -2345,6 +2440,17 @@
       ]
     },
     {
+      "Personil": "Muchammad Wachyudi",
+      "Jumlah Pekerjaan": 7,
+      "Perawatan": 1,
+      "Perbaikan": 6,
+      "Mesin Ditangani": [
+        "DRYER FC",
+        "FS 3",
+        "FS 7"
+      ]
+    },
+    {
       "Personil": "Sugeng",
       "Jumlah Pekerjaan": 7,
       "Perawatan": 6,
@@ -2374,6 +2480,19 @@
       "Perbaikan": 2,
       "Mesin Ditangani": [
         "FS 6",
+        "FS 7",
+        "FS 8"
+      ]
+    },
+    {
+      "Personil": "Ali Yafi",
+      "Jumlah Pekerjaan": 6,
+      "Perawatan": 1,
+      "Perbaikan": 5,
+      "Mesin Ditangani": [
+        "AAC 1",
+        "DRYER FC",
+        "FS 1",
         "FS 7",
         "FS 8"
       ]
@@ -2436,34 +2555,11 @@
       ]
     },
     {
-      "Personil": "Ali Yafi",
-      "Jumlah Pekerjaan": 5,
-      "Perawatan": 1,
-      "Perbaikan": 4,
-      "Mesin Ditangani": [
-        "AAC 1",
-        "DRYER FC",
-        "FS 7",
-        "FS 8"
-      ]
-    },
-    {
       "Personil": "Ibnu",
       "Jumlah Pekerjaan": 5,
       "Perawatan": 2,
       "Perbaikan": 3,
       "Mesin Ditangani": [
-        "FS 7"
-      ]
-    },
-    {
-      "Personil": "Muchammad Wachyudi",
-      "Jumlah Pekerjaan": 5,
-      "Perawatan": 0,
-      "Perbaikan": 5,
-      "Mesin Ditangani": [
-        "DRYER FC",
-        "FS 3",
         "FS 7"
       ]
     },
@@ -2597,26 +2693,27 @@
   "summary_machines": [
     {
       "Mesin": "FS 7",
-      "Jumlah Pekerjaan": 22,
-      "Perawatan": 6,
-      "Perbaikan": 16,
+      "Jumlah Pekerjaan": 24,
+      "Perawatan": 7,
+      "Perbaikan": 17,
       "Sub Mesin": [
         "DESTACKING",
         "DESTACKING ATC",
         "DESTACKING MACHINE",
         "DESTACKING MACHINE ATC",
         "FORMING",
+        "FORMING MACHINE",
         "MIXER",
         "PREPARATION",
         "STACKING",
         "STACKING MACHINE"
       ],
-      "Belum Diisi PIC": 22
+      "Belum Diisi PIC": 24
     },
     {
       "Mesin": "FS 8",
-      "Jumlah Pekerjaan": 22,
-      "Perawatan": 9,
+      "Jumlah Pekerjaan": 23,
+      "Perawatan": 10,
       "Perbaikan": 13,
       "Sub Mesin": [
         "DESTACKING",
@@ -2628,21 +2725,22 @@
         "STACKING",
         "STACKING MACHINE"
       ],
-      "Belum Diisi PIC": 22
+      "Belum Diisi PIC": 23
     },
     {
       "Mesin": "FS 1",
-      "Jumlah Pekerjaan": 11,
+      "Jumlah Pekerjaan": 12,
       "Perawatan": 5,
-      "Perbaikan": 6,
+      "Perbaikan": 7,
       "Sub Mesin": [
         "DESTACKING",
         "DESTACKING MACHINE",
         "FORMING MACHINE",
         "MIXER",
-        "PREPARATION"
+        "PREPARATION",
+        "STACKING MACHINE"
       ],
-      "Belum Diisi PIC": 11
+      "Belum Diisi PIC": 12
     },
     {
       "Mesin": "FS 6",
