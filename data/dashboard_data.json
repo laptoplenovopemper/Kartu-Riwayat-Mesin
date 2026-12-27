@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-27 11:45:02 WIB",
+    "generated_at": "2026-12-27 19:48:27 WIB",
     "date_from": "2026-12-24",
     "date_to": "2026-12-27",
-    "total_records": 85
+    "total_records": 92
   },
   "records": [
     {
@@ -1978,6 +1978,76 @@
     },
     {
       "Tanggal": "2026-12-27",
+      "Waktu Mulai": "00:00",
+      "Waktu Selesai": "00:00",
+      "Durasi (menit)": 60.0,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "BALLMILL 15T",
+      "Sub Mesin": "LAINNYA",
+      "Detail Pekerjaan": "- Ganti spy gear box elevator 2",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Muchammad Wachyudi",
+      "Personil List": [
+        "Muchammad Wachyudi"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "7f75866021d43bec646ac9c5"
+    },
+    {
+      "Tanggal": "2026-12-27",
+      "Waktu Mulai": "00:00",
+      "Waktu Selesai": "08:49",
+      "Durasi (menit)": 45.0,
+      "Jenis Pekerjaan": "Pekerjaan Mesin",
+      "Mesin": "DRYER FC",
+      "Sub Mesin": "MAIN DRIVE DRYER",
+      "Detail Pekerjaan": "- Welding nozzle kompor driyer",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Muchammad Wachyudi",
+      "Personil List": [
+        "Muchammad Wachyudi"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "5e2f192f7d231a72327463f2"
+    },
+    {
+      "Tanggal": "2026-12-27",
+      "Waktu Mulai": "00:00",
+      "Waktu Selesai": "00:00",
+      "Durasi (menit)": 60.0,
+      "Jenis Pekerjaan": "Pekerjaan Mesin",
+      "Mesin": "DRYER FC",
+      "Sub Mesin": "DUST COLLECTOR",
+      "Detail Pekerjaan": "- Kerasi baut air inlet blower dapur 1",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Ainur Huda , Muchammad Wachyudi",
+      "Personil List": [
+        "Ainur Huda",
+        "Muchammad Wachyudi"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "4c561625ad6056cafdcdd03a"
+    },
+    {
+      "Tanggal": "2026-12-27",
       "Waktu Mulai": "08:00",
       "Waktu Selesai": "08:30",
       "Durasi (menit)": 30.0,
@@ -2023,19 +2093,125 @@
       "Status": "",
       "Sumber Data": "AppSheet",
       "ID Sumber": "af0780d21fc9c33a00bd642d"
+    },
+    {
+      "Tanggal": "2026-12-27",
+      "Waktu Mulai": "12:00",
+      "Waktu Selesai": "12:37",
+      "Durasi (menit)": 37.0,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "FS 3",
+      "Sub Mesin": "DESTACKING MACHINE ATC",
+      "Detail Pekerjaan": "- Perbaikan sprocket rc produk DM AC",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Nanda Reza Bintang Saputra",
+      "Personil List": [
+        "Nanda Reza Bintang Saputra"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "cbbdc348f2f54bcec6d685cb"
+    },
+    {
+      "Tanggal": "2026-12-27",
+      "Waktu Mulai": "00:00",
+      "Waktu Selesai": "11:26",
+      "Durasi (menit)": 25.0,
+      "Jenis Pekerjaan": "Pekerjaan Mesin",
+      "Mesin": "FS 8",
+      "Sub Mesin": "DESTACKING MACHINE",
+      "Detail Pekerjaan": "- Servis pompa sunchin",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Muhammad Arifuddin",
+      "Personil List": [
+        "Muhammad Arifuddin"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "b585cb3ac2e14bc426641a47"
+    },
+    {
+      "Tanggal": "2026-12-27",
+      "Waktu Mulai": "00:00",
+      "Waktu Selesai": "10:35",
+      "Durasi (menit)": 33.0,
+      "Jenis Pekerjaan": "Pekerjaan Mesin",
+      "Mesin": "FS 8",
+      "Sub Mesin": "FORMING MACHINE",
+      "Detail Pekerjaan": "- Welding as oscilating felt",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Ichwan Wahyu Utomo , Syahid Iqbal Alfaruqi",
+      "Personil List": [
+        "Ichwan Wahyu Utomo",
+        "Syahid Iqbal Alfaruqi"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "0247c0c8580c9667a00df92d"
+    },
+    {
+      "Tanggal": "2026-12-27",
+      "Waktu Mulai": "00:00",
+      "Waktu Selesai": "10:30",
+      "Durasi (menit)": 87.0,
+      "Jenis Pekerjaan": "Perbaikan",
+      "Mesin": "FS 8",
+      "Sub Mesin": "STACKING MACHINE",
+      "Detail Pekerjaan": "- Ganti motor rc lifter 2",
+      "Gejala / Temuan": "",
+      "Analisa Kerusakan": "",
+      "Penyebab / Root Cause": "",
+      "Tindakan Perbaikan": "",
+      "Saran Pemeriksaan": "",
+      "Status Pengisian PIC": "Menunggu Jawaban PIC",
+      "Personil": "Ichwan Wahyu Utomo , Syahid Iqbal Alfaruqi",
+      "Personil List": [
+        "Ichwan Wahyu Utomo",
+        "Syahid Iqbal Alfaruqi"
+      ],
+      "Status": "",
+      "Sumber Data": "AppSheet",
+      "ID Sumber": "7cb7efc810f726ca225cd071"
     }
   ],
   "summary_personnel": [
     {
       "Personil": "Nanda Reza Bintang Saputra",
-      "Jumlah Pekerjaan": 14,
+      "Jumlah Pekerjaan": 15,
       "Perawatan": 2,
-      "Perbaikan": 12,
+      "Perbaikan": 13,
       "Mesin Ditangani": [
         "BOILER 4",
         "FS 1",
         "FS 3",
         "FS 5",
+        "FS 8"
+      ]
+    },
+    {
+      "Personil": "Muhammad Arifuddin",
+      "Jumlah Pekerjaan": 14,
+      "Perawatan": 3,
+      "Perbaikan": 11,
+      "Mesin Ditangani": [
+        "BALLMILL 5T",
+        "FS 1",
+        "FS 3",
         "FS 8"
       ]
     },
@@ -2053,22 +2229,10 @@
       ]
     },
     {
-      "Personil": "Muhammad Arifuddin",
+      "Personil": "Ichwan Wahyu Utomo",
       "Jumlah Pekerjaan": 13,
       "Perawatan": 2,
       "Perbaikan": 11,
-      "Mesin Ditangani": [
-        "BALLMILL 5T",
-        "FS 1",
-        "FS 3",
-        "FS 8"
-      ]
-    },
-    {
-      "Personil": "Ichwan Wahyu Utomo",
-      "Jumlah Pekerjaan": 11,
-      "Perawatan": 1,
-      "Perbaikan": 10,
       "Mesin Ditangani": [
         "FS 1",
         "FS 3",
@@ -2078,9 +2242,9 @@
     },
     {
       "Personil": "Syahid Iqbal Alfaruqi",
-      "Jumlah Pekerjaan": 8,
-      "Perawatan": 2,
-      "Perbaikan": 6,
+      "Jumlah Pekerjaan": 10,
+      "Perawatan": 3,
+      "Perbaikan": 7,
       "Mesin Ditangani": [
         "BALLMILL 15T",
         "BALLMILL 5T",
@@ -2101,6 +2265,28 @@
       ]
     },
     {
+      "Personil": "Muchammad Wachyudi",
+      "Jumlah Pekerjaan": 7,
+      "Perawatan": 3,
+      "Perbaikan": 4,
+      "Mesin Ditangani": [
+        "BALLMILL 15T",
+        "DRYER FC",
+        "FS 1",
+        "FS 7"
+      ]
+    },
+    {
+      "Personil": "Ainur Huda",
+      "Jumlah Pekerjaan": 6,
+      "Perawatan": 1,
+      "Perbaikan": 5,
+      "Mesin Ditangani": [
+        "DRYER FC",
+        "FS 3"
+      ]
+    },
+    {
       "Personil": "Eko Budiyono",
       "Jumlah Pekerjaan": 6,
       "Perawatan": 1,
@@ -2110,15 +2296,6 @@
         "FS 3",
         "FS 7",
         "FS 8"
-      ]
-    },
-    {
-      "Personil": "Ainur Huda",
-      "Jumlah Pekerjaan": 5,
-      "Perawatan": 0,
-      "Perbaikan": 5,
-      "Mesin Ditangani": [
-        "FS 3"
       ]
     },
     {
@@ -2162,17 +2339,6 @@
         "FS 1",
         "FS 7",
         "FS 8"
-      ]
-    },
-    {
-      "Personil": "Muchammad Wachyudi",
-      "Jumlah Pekerjaan": 4,
-      "Perawatan": 1,
-      "Perbaikan": 3,
-      "Mesin Ditangani": [
-        "BALLMILL 15T",
-        "FS 1",
-        "FS 7"
       ]
     },
     {
@@ -2421,6 +2587,22 @@
       "Belum Diisi PIC": 22
     },
     {
+      "Mesin": "FS 8",
+      "Jumlah Pekerjaan": 21,
+      "Perawatan": 11,
+      "Perbaikan": 10,
+      "Sub Mesin": [
+        "DESTACKING",
+        "DESTACKING MACHINE",
+        "FORMING",
+        "FORMING MACHINE",
+        "MIXER",
+        "PREPARATION",
+        "STACKING MACHINE"
+      ],
+      "Belum Diisi PIC": 21
+    },
+    {
       "Mesin": "FS 1",
       "Jumlah Pekerjaan": 19,
       "Perawatan": 5,
@@ -2435,33 +2617,18 @@
       "Belum Diisi PIC": 19
     },
     {
-      "Mesin": "FS 8",
-      "Jumlah Pekerjaan": 18,
-      "Perawatan": 9,
-      "Perbaikan": 9,
-      "Sub Mesin": [
-        "DESTACKING",
-        "DESTACKING MACHINE",
-        "FORMING",
-        "FORMING MACHINE",
-        "MIXER",
-        "PREPARATION",
-        "STACKING MACHINE"
-      ],
-      "Belum Diisi PIC": 18
-    },
-    {
       "Mesin": "FS 3",
-      "Jumlah Pekerjaan": 10,
+      "Jumlah Pekerjaan": 11,
       "Perawatan": 1,
-      "Perbaikan": 9,
+      "Perbaikan": 10,
       "Sub Mesin": [
         "DESTACKING MACHINE",
+        "DESTACKING MACHINE ATC",
         "FORMING MACHINE",
         "MIXER",
         "STACKING MACHINE"
       ],
-      "Belum Diisi PIC": 10
+      "Belum Diisi PIC": 11
     },
     {
       "Mesin": "FS 5",
@@ -2477,13 +2644,13 @@
     },
     {
       "Mesin": "BALLMILL 15T",
-      "Jumlah Pekerjaan": 3,
+      "Jumlah Pekerjaan": 4,
       "Perawatan": 2,
-      "Perbaikan": 1,
+      "Perbaikan": 2,
       "Sub Mesin": [
         "LAINNYA"
       ],
-      "Belum Diisi PIC": 3
+      "Belum Diisi PIC": 4
     },
     {
       "Mesin": "AAC 1",
@@ -2502,6 +2669,17 @@
       "Perbaikan": 2,
       "Sub Mesin": [
         "LAINNYA"
+      ],
+      "Belum Diisi PIC": 2
+    },
+    {
+      "Mesin": "DRYER FC",
+      "Jumlah Pekerjaan": 2,
+      "Perawatan": 2,
+      "Perbaikan": 0,
+      "Sub Mesin": [
+        "DUST COLLECTOR",
+        "MAIN DRIVE DRYER"
       ],
       "Belum Diisi PIC": 2
     },
